@@ -1,0 +1,32 @@
+project:
+  name: CSE480-Machine-Vision
+  seed: 42
+
+dataset:
+  root: data
+  train_ratio: 0.8
+  val_ratio: 0.2
+  num_classes: 37
+
+paths:
+  splits: splits
+  features: features
+  results: results
+
+preprocessing:
+  image_sizes: [128, 96, 64]
+
+backbone:
+  image_size: 224
+  model: swin_tiny_patch4_window7_224
+
+bovw:
+  vocabulary_sizes: [100, 200, 500]
+  max_descriptors_per_image: 200
+
+knn:
+  k_values: [3, 5, 9, 15]
+  distances: [euclidean, cosine]
+
+mrmr:
+  feature_counts: [20, 50, 100]

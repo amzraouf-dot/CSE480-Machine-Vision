@@ -221,3 +221,23 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Local virtual environment
+.venv/
+
+# Python cache
+__pycache__/
+.ipynb_checkpoints/
+
+# Local dataset
+data/*
+!data/.gitkeep
+
+# Cached features during development
+features/**/*.npy
+features/**/*.npz
+features/**/*.pkl
+
+# Model weights
+*.pt
+*.pth

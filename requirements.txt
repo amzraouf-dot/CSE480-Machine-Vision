@@ -1,0 +1,13 @@
+numpy
+opencv-python
+Pillow
+matplotlib
+pandas
+scikit-learn
+torch
+torchvision
+timm
+mrmr-selection
+pytest
+jupyter
+PyYAML
