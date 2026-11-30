@@ -69,7 +69,9 @@ operations = {
 
 fig, axes = plt.subplots(
     len(operations), 2,
-    figsize=(10, 20)
+    figsize=(10, 22),
+    gridspec_kw={"width_ratios": [1, 2]},
+    constrained_layout=True
 )
 
 for row, (name, operation) in enumerate(
@@ -116,9 +118,10 @@ for row, (name, operation) in enumerate(
         f"{name} - Intensity Histogram"
     )
 
-    axes[row, 1].set_xlabel("Intensity")
+    if row == len(operations) - 1:
+     axes[row, 1].set_xlabel("Intensity")
 
-    axes[row, 1].set_ylabel("Relative Frequency")
+    axes[row, 1].set_ylabel("Frequency")
 
     axes[row, 1].set_xlim(0, 255)
 
@@ -149,7 +152,7 @@ for ax, size in zip(axes, sizes):
 
     resized = resize_image(image, size)
 
-    ax.imshow(resized)
+    ax.imshow(resized, interpolation="nearest")
 
     ax.set_title(f"{size} x {size}")
 
