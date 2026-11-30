@@ -241,3 +241,16 @@ features/**/*.pkl
 # Model weights
 *.pt
 *.pth
+
+# SIFT descriptor cache
+features/sift/
+
+# Machine Vision dataset and generated features
+data/
+features/backbone/
+features/sift/
+features/vocabularies/
+features/bovw/
+
+# Generated visualisations
+results/figures/
