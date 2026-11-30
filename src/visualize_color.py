@@ -1,14 +1,17 @@
 
 import cv2
 import numpy as np
+import matplotlib
+
+matplotlib.use("Agg")
+
 import matplotlib.pyplot as plt
 import pandas as pd
 
 from pathlib import Path
 from time import perf_counter
 
-from src.preprocessing import resize_image
-
+from src.visualization_utils import load_visualization_image
 from src.color_features import (
     extract_color_features,
     normalized_histogram,
@@ -16,59 +19,69 @@ from src.color_features import (
 )
 
 
-# Load image
-image = cv2.imread("data/sample_pet.jpg")
+# ==========================================
+# 1. LOAD TRAIN IMAGE
+# ==========================================
 
-if image is None:
-    raise FileNotFoundError("Sample image not found.")
-
-image = cv2.cvtColor(image, cv2.COLOR_BGR2RGB)
-
-image = resize_image(image, 128)
+image, label = load_visualization_image(
+    index=0,
+    size=96
+)
 
 hsv = cv2.cvtColor(image, cv2.COLOR_RGB2HSV)
 
+print("Dataset: Oxford-IIIT Pet")
+print("Split: TRAIN")
+print("Image resolution:", image.shape)
+print("Class label:", label)
 
-# Extract features and measure time
+
+# ==========================================
+# 2. EXTRACT COLOUR FEATURES
+# ==========================================
+
 start = perf_counter()
 
 features = extract_color_features(image)
 
-elapsed = (perf_counter() - start) * 1000
+elapsed_ms = (perf_counter() - start) * 1000
 
 names = get_color_feature_names()
 
-print("Feature vector shape:", features.shape)
+assert len(features) == len(names) == 88
 
-print("Extraction time:", elapsed, "ms")
+print("Colour feature shape:", features.shape)
+print(f"Extraction time: {elapsed_ms:.3f} ms")
 
 
-# Output directories
+# ==========================================
+# 3. SAVE FEATURE VALUES
+# ==========================================
+
 output_dir = Path("results/figures/color")
-
-output_dir.mkdir(parents=True, exist_ok=True)
-
 table_dir = Path("results/tables")
 
+output_dir.mkdir(parents=True, exist_ok=True)
 table_dir.mkdir(parents=True, exist_ok=True)
 
-
-# Save feature values
 table = pd.DataFrame({
     "index": np.arange(len(features)),
     "feature": names,
     "value": features
 })
 
-table.to_csv(
-    table_dir / "sample_color_features.csv",
-    index=False
-)
+table_path = table_dir / "sample_color_features.csv"
+
+table.to_csv(table_path, index=False)
 
 print(table.head(24).to_string(index=False))
+print("Saved:", table_path)
 
 
-# Generate colour histogram figure
+# ==========================================
+# 4. GENERATE COLOUR HISTOGRAM FIGURE
+# ==========================================
+
 fig, axes = plt.subplots(
     2, 3,
     figsize=(13, 8),
@@ -76,9 +89,7 @@ fig, axes = plt.subplots(
 )
 
 axes[0, 0].imshow(image)
-
-axes[0, 0].set_title("Original RGB Image")
-
+axes[0, 0].set_title("TRAIN Image - 96x96")
 axes[0, 0].axis("off")
 
 positions = [
@@ -87,18 +98,23 @@ positions = [
     (1, 0)
 ]
 
-for i, (name, color) in enumerate(
-    zip(
-        ["Red", "Green", "Blue"],
-        ["red", "green", "blue"]
-    )
+channel_info = [
+    ("Red", "red"),
+    ("Green", "green"),
+    ("Blue", "blue")
+]
+
+for i, ((name, color), position) in enumerate(
+    zip(channel_info, positions)
 ):
 
     histogram = normalized_histogram(
-        image[:, :, i]
+        image[:, :, i],
+        bins=16,
+        levels=256
     )
 
-    ax = axes[positions[i]]
+    ax = axes[position]
 
     ax.bar(
         np.arange(16),
@@ -107,11 +123,8 @@ for i, (name, color) in enumerate(
     )
 
     ax.set_title(f"{name} Histogram")
-
-    ax.set_xlabel("Bin")
-
+    ax.set_xlabel("Histogram Bin")
     ax.set_ylabel("Relative Frequency")
-
     ax.set_xlim(-0.5, 15.5)
 
 
@@ -133,34 +146,46 @@ axes[1, 1].bar(
 )
 
 axes[1, 1].set_title("Hue Histogram")
-
-axes[1, 1].set_xlabel("Bin")
-
+axes[1, 1].set_xlabel("Histogram Bin")
 axes[1, 1].set_ylabel("Relative Frequency")
-
 axes[1, 1].set_xlim(-0.5, 15.5)
 
 
-# Display extraction summary
+# Feature summary
 axes[1, 2].axis("off")
 
-axes[1, 2].text(
-    0.05, 0.85,
+summary = (
     "Colour Feature Summary\n\n"
     "RGB Statistics: 12\n"
     "HSV Statistics: 12\n"
     "RGB Histograms: 48\n"
     "Hue Histogram: 16\n\n"
     f"Total Features: {len(features)}\n"
-    f"Extraction Time: {elapsed:.3f} ms",
+    f"Resolution: 96x96\n"
+    f"Extraction Time: {elapsed_ms:.3f} ms"
+)
+
+axes[1, 2].text(
+    0.05,
+    0.95,
+    summary,
     fontsize=12,
     va="top"
 )
 
-plt.savefig(
-    output_dir / "color_histograms.png",
+fig.suptitle(
+    "Oxford-IIIT Pet - Colour Features",
+    fontsize=15
+)
+
+output_path = output_dir / "color_histograms.png"
+
+fig.savefig(
+    output_path,
     dpi=200,
     bbox_inches="tight"
 )
 
-plt.show()
+plt.close(fig)
+
+print("Saved:", output_path)
