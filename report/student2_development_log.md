@@ -136,3 +136,28 @@ The loader accepts three options: `train`, `val` and `test`. It reads the previo
 All three splits loaded successfully without errors.
 
 **Outcome:** The dataset interface is ready to be shared with Students 1 and 3 for consistent feature extraction and classification.
+
+### Step 6 – GitHub Version Control
+
+**Issue encountered:** Git rejected the initial commit with the error `Author identity unknown` because the local Git username and email were not configured.
+
+**Solution:** Configured Git's `user.name` and `user.email`, then retried the commit and push.
+
+**Purpose:** Ensure code changes are recorded with the correct author and can be shared with the other team members.
+
+**Status:** Git configuration and successful push pending verification.
+
+### Step 7 – Shared Dataset Integration
+
+**Status: Completed**
+
+The dataset implementation was successfully merged from `student-2-features` into the shared `main` branch.
+
+- Original implementation commit: `89d02f7`
+- GitHub merge commit: `5b4a869`
+- Pull request status: Merged and closed
+- Merge conflicts: None
+
+**Outcome:** All team members can now obtain the shared dataset loader, stratified split indices and documentation from the main branch.
+
+**Next task:** Implement pretrained transformer feature extraction using the shared dataset loader.
