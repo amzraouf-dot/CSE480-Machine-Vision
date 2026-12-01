@@ -51,3 +51,36 @@ def test_1nn():
         predictions = predict_1nn(X_train, y_train, X_query, metric)
 
         assert np.array_equal(predictions, [0, 1])
+
+from src.nearest_neighbor import predict_knn
+
+
+def test_knn():
+    X_train = np.array([
+        [1, 2], [2, 3], [3, 4],
+        [8, 9], [9, 10], [10, 11]
+    ])
+
+    y_train = np.array([0, 0, 0, 1, 1, 1])
+    X_query = np.array([[2, 3], [9, 10]])
+
+    for metric in ["euclidean", "cosine"]:
+        predictions = predict_knn(
+            X_train, y_train, X_query,
+            k=3, metric=metric
+        )
+
+        assert np.array_equal(predictions, [0, 1])
+
+
+def test_knn_tie_breaking():
+    X_train = np.array([[0], [1], [3], [4]])
+    y_train = np.array([0, 0, 1, 1])
+    X_query = np.array([[2.8]])
+
+    predictions = predict_knn(
+        X_train, y_train, X_query,
+        k=4, metric="euclidean"
+    )
+
+    assert np.array_equal(predictions, [1])
