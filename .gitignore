@@ -254,3 +254,15 @@ features/bovw/
 
 # Generated visualisations
 results/figures/
+
+# Generated features and intermediate data
+features/handcrafted/
+features/feature_dictionary.json
+
+# Generated evaluation results
+results/bovw_1nn/
+results/feature_extraction_costs.csv
+
+# Student 2 delivery package
+student2_step5_delivery/
+student2_step5_delivery.zip
