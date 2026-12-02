@@ -1,0 +1,7 @@
+Vocabulary_Size,Distance,Correct,VAL_Images,VAL_Accuracy,Source
+100,euclidean,63,736,0.08559782608695653,Student 2 supplied terminal results
+100,cosine,74,736,0.10054347826086957,Student 2 supplied terminal results
+200,euclidean,73,736,0.09918478260869565,Student 2 supplied terminal results
+200,cosine,67,736,0.09103260869565218,Student 2 supplied terminal results
+500,euclidean,60,736,0.08152173913043478,Student 2 supplied terminal results
+500,cosine,80,736,0.10869565217391304,Student 2 supplied terminal results

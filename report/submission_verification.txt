@@ -1,0 +1,12 @@
+Merged repository snapshot: 339772e60af15e15da74da3e425924347b28d2db
+Split counts and exact partition checks: PASS
+TRAIN: all 9 representations, dimensions, finite values, labels, concatenation, BoVW L1 normalisation PASS
+VAL: all 9 representations, dimensions, finite values, labels, concatenation, BoVW L1 normalisation PASS
+TEST: all 9 representations, dimensions, finite values, labels, concatenation, BoVW L1 normalisation PASS
+All 21 saved TEST predictions match cached TEST labels and confusion matrices: PASS
+ALL feature dictionary indices, fields and family counts: PASS
+mRMR selected index sets: PASS
+Nearest-neighbour unit test functions executed directly: 7/7 passed
+Full image-based test suite not independently executed here: original dataset and OpenCV/PyTorch unavailable. Original team run reported 7 pytest tests plus descriptor tests in repo.
+SIFT keypoint illustration received from Student 2 and included in the report and results/figures/sift_keypoints.png. Intermediate vocabularies for K=100/500 not supplied. Final BoVW K=200 matrices and vocabulary validation measurements are included. Raw dataset may be downloaded separately.
+All 72 VAL accuracies independently reproduced from packaged matrices and merged code: PASS
