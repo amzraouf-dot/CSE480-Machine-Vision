@@ -49,8 +49,8 @@ def extraction_costs():
             "Memory_Benchmark_Split": "TRAIN",
             "Memory_Benchmark_Runtime_s":
                 row["seconds_total"],
-            "CPU": "CPU model not provided",
-            "Installed_RAM_GiB": None
+            "CPU": "Intel Core i7-14650HX",
+            "Installed_RAM_GiB": 15.78
         })
 
     costs = pd.DataFrame(rows)
