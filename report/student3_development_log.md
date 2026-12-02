@@ -77,6 +77,32 @@ times for all grid-search configurations.
 Extraction benchmarks used different hardware and sample sizes
 and should not be interpreted as strictly controlled comparisons.
 
+### Benchmark Hardware and Conditions
+
+- Student 1: Intel Core i7-11370H, 15.79 GiB RAM.
+- Student 2: Intel Core i7-14650HX, 15.78 GiB RAM.
+- Student 3: AMD Ryzen 7 5700U, 13.85 GiB system-reported RAM,
+  8 physical cores, 16 logical cores, Python 3.11.9.
+
+Student 2 benchmarked frozen Swin-Tiny and SIFT + BoVW
+using 64 TRAIN images on the CPU.
+
+Model loading and vocabulary training were excluded from
+Student 2's extraction timings.
+
+Memory measurements represent maximum observed process RSS,
+not memory consumption per image or GPU memory.
+
+Student 1's memory benchmark used 736 VAL images.
+The handcrafted extraction timing of 21.8 ms/image was
+measured separately from the 24.90-second memory benchmark.
+
+K-NN prediction timings include feature standardisation
+and classification using the cached feature matrices.
+
+Extraction benchmarks used different hardware and sample
+sizes and are therefore not strictly controlled comparisons.
+
 ## Verification
 
 - Seven nearest-neighbour unit tests passed.
