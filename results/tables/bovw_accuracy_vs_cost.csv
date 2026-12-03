@@ -1,0 +1,7 @@
+vocabulary_size,distance,val_images,val_accuracy_percent,bovw_encoding_ms_per_image,prediction_ms_per_image,encoding_sample_images,timing_repeats
+100,euclidean,736,8.5598,0.19589,0.04306,64,3
+100,cosine,736,10.0543,0.19589,0.02703,64,3
+200,euclidean,736,9.9185,0.23139,0.04596,64,3
+200,cosine,736,9.1033,0.23139,0.03349,64,3
+500,euclidean,736,8.1522,0.45565,0.06533,64,3
+500,cosine,736,10.8696,0.45565,0.04988,64,3
