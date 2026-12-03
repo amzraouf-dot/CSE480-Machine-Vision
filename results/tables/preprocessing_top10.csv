@@ -1,0 +1,11 @@
+configuration,resolution,filter,contrast,normalization,features,train_images,val_images,correct,val_accuracy,val_accuracy_percent,val_macro_f1_percent,extraction_seconds_per_image,prediction_seconds
+96_none_none_norm_off,96,none,none,off,442,2944,736,134,0.18206521739130435,18.2065,17.0373,0.019409,0.149741
+128_none_none_norm_off,128,none,none,off,442,2944,736,134,0.18206521739130435,18.2065,16.9395,0.029016,0.069812
+128_mean_stretching_norm_off,128,mean,stretching,off,442,2944,736,134,0.18206521739130435,18.2065,17.1511,0.034668,0.064242
+96_none_stretching_norm_on,96,none,stretching,on,442,2944,736,133,0.18070652173913043,18.0707,16.8659,0.02072,0.060207
+128_gaussian_stretching_norm_on,128,gaussian,stretching,on,442,2944,736,133,0.18070652173913043,18.0707,16.8065,0.031472,0.062308
+96_gaussian_none_norm_off,96,gaussian,none,off,442,2944,736,132,0.1793478260869565,17.9348,17.0656,0.018249,0.048557
+96_none_none_norm_on,96,none,none,on,442,2944,736,132,0.1793478260869565,17.9348,16.6927,0.021425,0.113763
+128_none_none_norm_on,128,none,none,on,442,2944,736,132,0.1793478260869565,17.9348,16.7549,0.027169,0.060201
+128_none_stretching_norm_off,128,none,stretching,off,442,2944,736,132,0.1793478260869565,17.9348,16.6492,0.028414,0.06916
+128_mean_none_norm_off,128,mean,none,off,442,2944,736,131,0.17798913043478262,17.7989,16.7709,0.02809,0.052197
