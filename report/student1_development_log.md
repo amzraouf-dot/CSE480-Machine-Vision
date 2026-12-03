@@ -4,9 +4,9 @@
 **Project:** Oxford-IIIT Pet Breed Classification  
 **Student:** Ahmed Mokhtar Zahed  
 **ID:** 23P0081  
-**Development period:** 30 November–1 December 2026  
-**Documentation date:** 2 December 2026  
-**Development branch:** `student-1-handcrafted`
+**Development period:** 30 November–3 December 2026  
+**Documentation date:** 3 December 2026  
+**Development branches:** `student-1-handcrafted` (initial work), `student-1-preprocessing-grid` (final updates)
 
 ## 1. Scope and objectives
 
@@ -31,6 +31,8 @@ The following retrospective timeline is based on the supplied branch commit hist
 | 2026-11-30 | `d104797` | Handcrafted extraction benchmark added. |
 | 2026-12-01 | `0c7ba72` | Dataset feature extraction, alignment verification and dictionaries added. |
 | 2026-12-01 | `75509aa` | Student 1 handcrafted features and preprocessing evaluation completed. |
+| 2026-12-03 | `77a878f` | Added three descriptor-family interfaces and backward compatibility tests. |
+| 2026-12-03 | `fe0969d` | Added the 72-configuration evaluation, CSV results, plotting script and updated histograms. |
 
 ## 3. Implementation and testing
 
@@ -47,29 +49,48 @@ Colour features describe image colour distributions; LBP and GLCM describe compl
 
 Supporting scripts include `src/dataset.py`, `src/create_splits.py`, `src/test_dataset_integration.py`, `src/extract_dataset_features.py`, `src/generate_feature_dictionary.py`, `src/verify_feature_alignment.py` and `src/verify_final_features.py`. These support shared dataset loading, feature generation, column documentation and alignment verification.
 
-The listed tests and verification scripts are repository evidence of testing work. A fresh test execution and exact pass count were not recorded when compiling this retrospective log.
+### Separate descriptor families and verification
+
+The three explicit image-to-vector functions in `src/handcrafted.py` accept preprocessed uint8 RGB images:
+
+| Family | Function | Dimensions at 96 × 96 |
+|---|---|---:|
+| A — Colour | `extract_color_family` | 88 |
+| B — Texture | `extract_texture_family` | 170 LBP + 40 GLCM = 210 |
+| C — Gradients | `extract_gradient_family` | 4,356 HOG + 144 pooled HOG = 4,500 |
+| Combined | `extract_handcrafted_features` | 4,798 |
+
+`extract_handcrafted_families` exposes all three families. Existing component interfaces, feature order, default arguments and resize-only extraction behaviour were preserved. The selected resolution is passed explicitly as 96 in the final pipeline.
+
+On 3 December 2026, the student reported **83 tests passed in 1.69 seconds** for the Student 1 suite. Tests cover dimensions at 64, 96 and 128, finite values, constant images, repeatability, invalid inputs, component equality and exact numerical compatibility with the original extraction on tested inputs. A PowerShell `Select-String` search of the five handcrafted source files for `skimage`, `HOGDescriptor`, `local_binary_pattern`, `graycomatrix`, `graycoprops`, `greycomatrix` and `greycoprops` returned no matches in the supplied terminal output. This screening is not an exhaustive source audit. The tests were executed locally by the student, not independently repeated for this log.
 
 ## 4. Preprocessing experiments
 
-The preprocessing comparison evaluated nine configurations using 442 features and 736 validation images. The saved results are in `results/tables/preprocessing_comparison.csv`.
+The final reported study is a full factorial grid of 72 configurations: three resolutions (64, 96, 128), four filtering choices (none, mean, Gaussian, median), three contrast choices (none, equalization, stretching), and two normalization choices (off, on). Operations are applied in the order resize, filter, contrast, normalize. Filters use 3 × 3 kernels, with Gaussian sigma 1.0. Intensity operations use the HSV value channel and custom histogram counting where applicable.
 
-| Configuration | Resolution | Correct / 736 | Validation accuracy (%) | Extraction (ms/image) | Prediction (s) |
+All configurations use the same 442-dimensional comparison vector (88 colour + 170 LBP + 40 GLCM + 144 pooled HOG), 2,944 TRAIN images, 736 VAL images, TRAIN-only standardization and Euclidean 1-NN. Full HOG is computed during extraction but excluded from the comparison vector, so extraction timings include that computation. The final full handcrafted representation retains full HOG. No TEST images entered the grid.
+
+### One-change-at-a-time comparison (subset of the 72 runs)
+
+| Configuration | Resolution | Correct / 736 | VAL accuracy (%) | Extraction (ms/image) | Prediction (s) |
 |---|---:|---:|---:|---:|---:|
-| Baseline | 128 | 134 | 18.2065 | 28.630 | 0.078601 |
-| Mean filtering | 128 | 131 | 17.7989 | 30.251 | 0.062782 |
-| Gaussian filtering | 128 | 126 | 17.1196 | 30.597 | 0.055224 |
-| Median filtering | 128 | 119 | 16.1685 | 31.699 | 0.119109 |
-| Equalization | 128 | 114 | 15.4891 | 30.938 | 0.085123 |
-| Stretching | 128 | 132 | 17.9348 | 30.562 | 0.093006 |
-| Normalization | 128 | 132 | 17.9348 | 32.665 | 0.059757 |
-| Resize only | 96 | 134 | 18.2065 | 18.393 | 0.054022 |
-| Resize only | 64 | 127 | 17.2554 | 10.716 | 0.057606 |
+| Resize only | 128 | 134 | 18.2065 | 29.016 | 0.069812 |
+| Mean filtering | 128 | 131 | 17.7989 | 28.090 | 0.052197 |
+| Gaussian filtering | 128 | 126 | 17.1196 | 31.405 | 0.056525 |
+| Median filtering | 128 | 119 | 16.1685 | 38.235 | 0.067962 |
+| Equalization | 128 | 114 | 15.4891 | 28.885 | 0.065313 |
+| Stretching | 128 | 132 | 17.9348 | 28.414 | 0.06916 |
+| Normalization | 128 | 132 | 17.9348 | 27.169 | 0.060201 |
+| Resize only | 96 | 134 | 18.2065 | 19.409 | 0.149741 |
+| Resize only | 64 | 127 | 17.2554 | 11.372 | 0.09622 |
 
 ### Final preprocessing decision
 
-Resize-only preprocessing at 96 × 96 was selected. It matched the 128 × 128 baseline accuracy while reducing extraction time per image by approximately 35.76% (1.56× speedup). The 64 × 64 configuration was faster but produced lower validation accuracy. None of the tested filtering or enhancement configurations surpassed the baseline accuracy. These findings apply to the saved 442-feature validation experiment, not necessarily to every classifier or feature representation.
+Three configurations tied at 134/736 correct (18.2065%): resize-only at 96 (19.409 ms/image), resize-only at 128 (29.016 ms/image), and mean filtering plus stretching at 128 with normalization off (34.668 ms/image). Ranking by correct predictions, then extraction time, then configuration name selects **96 × 96 resize-only**, with VAL macro-F1 of 17.0373%. Its measured extraction time is 33.11% lower than the 128 resize-only configuration (approximately 1.49× speedup). The 64 resize-only configuration is faster but less accurate. No configuration exceeded the tied maximum.
 
-Relevant scripts include `src/compare_preprocessing.py`, `src/compare_full_handcrafted.py`, `src/evaluate_baseline_1nn.py` and `src/plot_preprocessing_results.py`.
+The full grid was run after the existing TEST results were known; it used only TRAIN and VAL and confirmed the previously used pipeline. No new independent holdout evaluation is claimed. The original nine-run study and the separate LBP-only grid are retained as historical/local work but are not used as numerical evidence in the final report.
+
+Sources: `src/compare_preprocessing_grid.py`, `src/plot_preprocessing_grid.py`, `results/tables/preprocessing_grid_72.csv` and `results/tables/preprocessing_top10.csv`. Both figures were regenerated locally from the grid CSV without rerunning extraction.
 
 ## 5. Feature generation and handoff
 
@@ -92,11 +113,17 @@ This benchmark uses a different feature count and sample size from the 442-featu
 
 ## 7. Experimental figures and tables
 
-The repository includes the following Student 1 deliverables:
+Final preprocessing deliverables:
 
-- `results/figures/preprocessing/preprocessing_comparison.png`
-- `results/figures/preprocessing/preprocessing_accuracy.png`
-- `results/figures/preprocessing/resolution_comparison.png`
+- `results/figures/preprocessing/preprocessing_comparison.png` — same TRAIN example, original 128 × 128 baseline and six independent operations, with L1-normalized HSV value histograms on shared scales.
+- `results/figures/preprocessing/resolution_histogram_comparison.png` — original image and all three resized images, with normalized histograms.
+- `results/figures/preprocessing/grid_72_heatmap.png` — validation accuracy for all 72 combinations.
+- `results/figures/preprocessing/accuracy_vs_cost.png` — validation accuracy versus measured extraction time.
+- `results/tables/preprocessing_grid_72.csv` and `results/tables/preprocessing_top10.csv`.
+- `src/visualize_preprocessing.py`, `src/compare_preprocessing_grid.py` and `src/plot_preprocessing_grid.py`.
+
+Other handcrafted deliverables:
+
 - `results/figures/color/color_histograms.png`
 - `results/figures/lbp/lbp_visualization.png`
 - `results/figures/glcm/glcm_visualization.png`
@@ -104,18 +131,20 @@ The repository includes the following Student 1 deliverables:
 - `results/figures/breed_comparison/breed_feature_comparison.png`
 - `results/tables/sample_color_features.csv`
 - `results/tables/sample_glcm_features.csv`
-- `results/tables/preprocessing_comparison.csv`
 - `results/tables/handcrafted_benchmark.csv`
+
+The old preprocessing accuracy plot and image-only resolution comparison are superseded in the final report. The original tracked files are preserved for history. The LBP-only experiment is excluded from the final preprocessing commit.
 
 ## 8. Technical challenges and decisions
 
-- **Resolution versus cost:** The validation comparison justified selecting 96 × 96 rather than retaining the higher-cost 128 × 128 baseline.
-- **Preprocessing choice:** The tested enhancements and filters did not improve the saved baseline validation accuracy, supporting a simpler resize-only pipeline.
-- **Feature integration:** Dedicated extraction, dictionary and verification scripts address consistent feature ordering and label alignment across the shared pipeline.
-- **Storage and reproducibility:** Cached matrices are kept separately from tracked source code to avoid unnecessary repository size; the original extraction scripts remain available for regeneration.
+- **Resolution versus cost:** The full factorial grid confirms the 96 × 96 resize-only selection without changing the existing feature pipeline.
+- **Controlled comparison:** Excluding full HOG from the comparison vector keeps its dimension constant across resolutions, while the final extraction retains all descriptors.
+- **Family interfaces:** Added explicit family functions and regression tests without changing the existing component calculations or order; no regeneration of the existing matrices is required on the basis of these tested changes.
+- **Visualization:** Added original and resized image histograms with common axes and normalized counts; selection is based on VAL accuracy, not visual appearance.
+- **Storage and reproducibility:** Cached matrices remain separate from tracked source where ignored. Selected figures were explicitly force-added because `results/figures/` is ignored. The team must verify cache delivery and dictionary availability for submission.
 
-## 9. Milestone summary
+## 9. Milestone summary and handoff
 
-The Student 1 contribution covers preprocessing, handcrafted descriptor implementation, integration, associated tests, comparative experiments, visualizations and computational benchmarking. The selected preprocessing configuration and cached feature matrices provide inputs for subsequent feature integration and classification.
+Student 1 completed preprocessing, handcrafted descriptors, family interfaces, integration, comparative evaluation, visualizations and associated tests. The selected 96 × 96 representation contains 4,798 features and is compatible with the existing integrated 5,766-feature representation. The supplied Git log confirms that `77a878f` and `fe0969d` were pushed to `origin/student-1-preprocessing-grid`. Final report updates, merge into main, cache delivery verification and coordinated milestone tagging remain submission tasks; they are not claimed complete here.
 
-**Evidence and limitations:** This retrospective log was compiled on 2 December 2026 using the supplied commit history, repository file listings, local cache listing and two experimental CSV outputs. Experiments were not rerun for this document. The student should review the contribution attribution and all recorded details before committing it.
+**Evidence and limitations:** Updated on 3 December 2026 from the original development log, supplied 72-grid CSV and top-ten CSV, local terminal outputs, generated figure listings and Git history. No experiments or tests were independently rerun for this document. Contribution attribution, final repository contents and submission status should be reviewed by the student and team before submission.
