@@ -11,3 +11,4 @@ mrmr-selection
 pytest
 jupyter
 PyYAML
+psutil
