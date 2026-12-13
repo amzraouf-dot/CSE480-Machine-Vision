@@ -1,0 +1,26 @@
+{
+  "model": "resnet50",
+  "weights": "torchvision ImageNet-1K V1",
+  "num_classes": 37,
+  "seed": 42,
+  "device": "cuda",
+  "gpu": "Tesla T4",
+  "torch_version": "2.14.1+cu130",
+  "split_sha256": {
+    "train": "d76e09cfaa5043fc418ffa199790d486f8ab3fa5cfd31c0fa6d0fc7aae647f99",
+    "val": "b8cece2fc4fdfa5d31b5cd72460f47f17af36894a59fe8c87d804a118fea6bea",
+    "test": "f745792ffd2896bb588345d6261ff62f0a7c7ac2721533ba61d691e59d5a162a"
+  },
+  "precision": "FP32",
+  "best_epoch": 19,
+  "epochs_completed": 20,
+  "best_val_accuracy": 0.9239130434782609,
+  "best_val_macro_f1": 0.9240804842217332,
+  "val_inference_ms_per_image": 3.13071201766058,
+  "train_wall_time_seconds": 1581.0216415970008,
+  "weights_size_mib": 90.25842189788818,
+  "total_parameters": 23583845,
+  "trainable_parameters": 23583845,
+  "inference_scope": "forward pass only (data resident on device), GPU synchronized",
+  "training_scope": "sum of completed epoch wall times (training + validation + best-weight copy); excludes checkpoint file writes, setup, downtime, and final VAL evaluation"
+}
