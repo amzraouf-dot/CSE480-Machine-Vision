@@ -1,0 +1,15 @@
+{
+    "model": "Mask R-CNN ResNet-50 FPN",
+    "checkpoint": "results\\instance_segmentation\\lr_001\\best_model.pth",
+    "checkpoint_epoch": 7,
+    "selection_split": "val",
+    "images": 736,
+    "resolution": [
+        256,
+        256
+    ],
+    "ignored_border": true,
+    "score_threshold": 0.9,
+    "mask_threshold": 0.3,
+    "val_pet_iou": 0.968719771610172
+}

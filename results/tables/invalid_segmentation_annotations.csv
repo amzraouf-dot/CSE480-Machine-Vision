@@ -1,0 +1,15 @@
+split,original_index,pet_pixels,background_pixels,border_pixels,reason
+train,2410,0,4915200,0,Missing pet foreground
+train,1404,0,166500,0,Missing pet foreground
+train,2833,0,131500,0,Missing pet foreground
+train,2407,0,7990272,0,Missing pet foreground
+train,2437,0,4914916,0,Missing pet foreground
+train,3246,0,187500,0,Missing pet foreground
+train,2889,0,187500,0,Missing pet foreground
+test,1093,0,3110400,0,Missing pet foreground
+test,1690,0,187500,0,Missing pet foreground
+test,1858,0,166500,0,Missing pet foreground
+test,2292,0,165910,0,Missing pet foreground
+test,2837,0,187500,0,Missing pet foreground
+test,2856,0,187500,0,Missing pet foreground
+test,3473,0,165000,0,Missing pet foreground

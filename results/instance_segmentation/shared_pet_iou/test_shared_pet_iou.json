@@ -1,0 +1,36 @@
+{
+    "model": "Mask R-CNN ResNet-50 FPN",
+    "checkpoint": "results\\instance_segmentation\\lr_001\\best_model.pth",
+    "checkpoint_epoch": 7,
+    "score_threshold": 0.9,
+    "mask_threshold": 0.3,
+    "threshold_selection_split": "val",
+    "evaluation_resolution": [
+        256,
+        256
+    ],
+    "ignore_ground_truth_border": true,
+    "model_input_max_side": 512,
+    "precision": "FP32",
+    "full_test": {
+        "num_images": 3669,
+        "intersection": 70240274,
+        "union": 73097730,
+        "pet_iou": 0.9609091007340447
+    },
+    "valid_annotation_test": {
+        "num_images": 3662,
+        "intersection": 70240274,
+        "union": 72846032,
+        "pet_iou": 0.9642292390064569
+    },
+    "invalid_test_indices": [
+        1093,
+        1690,
+        1858,
+        2292,
+        2837,
+        2856,
+        3473
+    ]
+}
