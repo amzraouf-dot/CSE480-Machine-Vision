@@ -1,0 +1,3 @@
+model,evaluation,num_images,intersection,union,pet_iou
+U-Net ResNet-34,Full TEST,3669,68258889,73269034,0.9316198846022727
+U-Net ResNet-34,Non-empty foreground subset,3662,68258889,73044490,0.9344837509304261

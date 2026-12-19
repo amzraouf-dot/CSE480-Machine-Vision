@@ -1,0 +1,10 @@
+{
+    "epochs": 30,
+    "batch_size": 16,
+    "lr": 0.0001,
+    "weight_decay": 0.0001,
+    "patience": 5,
+    "workers": 2,
+    "seed": 42,
+    "run_name": "tune_batch16"
+}
