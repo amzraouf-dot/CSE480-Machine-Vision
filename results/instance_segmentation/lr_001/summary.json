@@ -1,0 +1,8 @@
+{
+    "run_name": "lr_001",
+    "learning_rate": 0.001,
+    "best_epoch": 7,
+    "best_val_mask_ap50_95": 0.7665032148361206,
+    "experiment_time_seconds": 3629.6641613999964,
+    "smoke_test": false
+}

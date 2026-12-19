@@ -1,0 +1,23 @@
+{
+    "model": "Mask R-CNN ResNet-50 FPN",
+    "checkpoint": "results\\instance_segmentation\\lr_001\\best_model.pth",
+    "checkpoint_epoch": 7,
+    "selected_learning_rate": 0.001,
+    "checkpoint_selection": "VAL Mask AP50:95",
+    "split": "test",
+    "evaluation_subset": "valid_foreground_annotations",
+    "images_expected": 3662,
+    "original_test_images": 3669,
+    "annotation_exclusions": 7,
+    "evaluation_max_side": 512,
+    "mask_threshold": 0.5,
+    "metrics": {
+        "box_ap50": 0.989101231098175,
+        "box_ap50_95": 0.840654730796814,
+        "mask_ap50": 0.9882660508155823,
+        "mask_ap50_95": 0.7550413012504578,
+        "inference_ms_per_image": 43.82639082461104,
+        "images_evaluated": 3662,
+        "peak_gpu_mib": 295.8798828125
+    }
+}
