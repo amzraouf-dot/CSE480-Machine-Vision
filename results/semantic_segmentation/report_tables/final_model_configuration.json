@@ -1,0 +1,24 @@
+{
+    "epochs": 30,
+    "batch_size": 8,
+    "lr": 5e-05,
+    "weight_decay": 0.0001,
+    "patience": 5,
+    "workers": 2,
+    "seed": 42,
+    "run_name": "tune_lr_low",
+    "architecture": "U-Net",
+    "encoder": "ResNet-34",
+    "encoder_initialization": "ImageNet",
+    "input_resolution": [
+        256,
+        256
+    ],
+    "num_classes": 3,
+    "best_epoch": 20,
+    "executed_epochs": 25,
+    "train_images": 2944,
+    "val_images": 736,
+    "test_images": 3669,
+    "total_parameters": 24436659
+}
