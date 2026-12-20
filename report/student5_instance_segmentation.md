@@ -1,3 +1,4 @@
+
 # Student 5 — Instance Segmentation Using Mask R-CNN
 
 ## 1. Objective
@@ -33,7 +34,7 @@ The original COCO prediction layers were replaced to support two classes: backgr
 | Internal resizing | Minimum size 320, maximum size 512 |
 | Output | Bounding boxes, labels, confidence scores, instance masks |
 
-**Figure reference:** `mask_rcnn_architecture.png`
+**Figure reference:** `results/figures/instance_segmentation/mask_rcnn_architecture.png`
 
 ## 3. Dataset Preparation and Instance Targets
 
@@ -55,7 +56,7 @@ For Mask R-CNN training, only pixels labeled as pet foreground were included in 
 
 A tight axis-aligned bounding box was generated from the minimum and maximum foreground-pixel coordinates. Each valid image provided one pet instance with class label 1.
 
-### Annotation quality issue
+### 3.1 Annotation Quality Issue
 
 A dataset audit identified 14 images with background-only annotations despite visibly containing pets: seven in TRAIN and seven in TEST.
 
@@ -63,15 +64,36 @@ The seven invalid TRAIN annotations were excluded from Mask R-CNN training, leav
 
 The original split-index files were preserved. The seven affected TEST images were retained for primary evaluation and represented as empty ground-truth targets for the full-split AP calculation. A supplementary valid-annotation evaluation was also reported to quantify the effect of these annotation defects.
 
+### 3.2 Training Dataset Difference Between U-Net and Mask R-CNN
+
+Student 4 confirmed that the U-Net was trained on all 2,944 original TRAIN images, including the seven background-only annotations.
+
+In contrast, Mask R-CNN was trained on 2,937 images after excluding those seven invalid annotations.
+
+| Training dataset property | Student 4: U-Net | Student 5: Mask R-CNN |
+|---|---:|---:|
+| Original TRAIN images | 2,944 | 2,944 |
+| Images used for training | 2,944 | 2,937 |
+| Invalid TRAIN annotations included | 7 | 0 |
+| Original VAL images | 736 | 736 |
+| Primary TEST images | 3,669 | 3,669 |
+
+This difference was documented to maintain transparency in the comparison.
+
+Both models were evaluated using the same TEST images and the same binary Pet IoU protocol. However, because their training populations were not identical, the observed accuracy difference cannot be attributed exclusively to the model architectures.
+
+No retraining was performed after identifying this difference.
+
 ## 4. Training Procedure
 
 The Mask R-CNN was optimized using its built-in multi-task loss:
 
 \[
-L=L_{\mathrm{classifier}}+
-L_{\mathrm{box}}+
-L_{\mathrm{mask}}+
-L_{\mathrm{objectness}}+
+L =
+L_{\mathrm{classifier}} +
+L_{\mathrm{box}} +
+L_{\mathrm{mask}} +
+L_{\mathrm{objectness}} +
 L_{\mathrm{RPN\,box}}
 \]
 
@@ -109,7 +131,13 @@ The training curves showed decreasing training loss across all three configurati
 
 The selected final checkpoint was from **epoch 7 with learning rate 0.001**.
 
-**Figure references:** `training_validation_loss.png`, `validation_mask_ap_curves.png`, `val_ap_vs_learning_rate.png`, `accuracy_vs_inference_cost.png`, `val_box_mask_ap_comparison.png`.
+**Figure references:**
+
+- `results/figures/instance_segmentation/training_validation_loss.png`
+- `results/figures/instance_segmentation/validation_mask_ap_curves.png`
+- `results/figures/instance_segmentation/val_ap_vs_learning_rate.png`
+- `results/figures/instance_segmentation/accuracy_vs_inference_cost.png`
+- `results/figures/instance_segmentation/val_box_mask_ap_comparison.png`
 
 ## 6. Final Instance Segmentation Results
 
@@ -128,20 +156,91 @@ The supplementary evaluation excluding the seven invalid TEST annotations yielde
 
 ## 7. Comparison With Semantic Segmentation
 
-To compare Mask R-CNN with Student 4's U-Net fairly, both models were evaluated using the same original TEST images and binary pet-region metric.
+To compare Mask R-CNN with Student 4's U-Net, both models were evaluated using the same original TEST images and binary pet-region metric.
 
 The comparison protocol used 256 × 256 prediction and annotation masks, excluded ground-truth border pixels from scoring, and accumulated intersection and union globally across images.
 
-For Mask R-CNN, the detection score threshold and mask probability threshold were tuned using validation images only. The selected thresholds were 0.90 and 0.30, respectively. The masks from all retained detections were combined into one binary pet-region mask.
+For Mask R-CNN, the detection score threshold and mask probability threshold were tuned using validation images only. The selected thresholds were 0.90 and 0.30, respectively. The masks from all retained pet detections were combined into one binary pet-region mask.
 
-| Shared Pet IoU evaluation | U-Net | Mask R-CNN |
+The shared Mask R-CNN Pet IoU evaluation used FP32 inference.
+
+### 7.1 Quantitative Comparison
+
+| Shared Pet IoU evaluation | Student 4: U-Net | Student 5: Mask R-CNN |
 |---|---:|---:|
 | Full TEST, 3,669 images | 93.1620% | **96.0909%** |
 | Valid-annotation subset, 3,662 images | 93.4484% | **96.4229%** |
 
-Mask R-CNN improved full TEST binary Pet IoU by approximately **2.93 percentage points** over U-Net.
+Mask R-CNN improved full TEST binary Pet IoU by approximately **2.9289 percentage points** over U-Net.
 
-The shared comparison demonstrates that the selected instance segmentation model achieved better overall pet-region overlap under the agreed evaluation protocol. However, this result alone does not establish superiority for every application, as model complexity and inference latency are also relevant.
+The shared comparison demonstrates that the selected instance segmentation model achieved better overall pet-region overlap under the agreed evaluation protocol.
+
+However, this result alone does not establish superiority for every application, as model complexity, training-data filtering, and inference latency are also relevant.
+
+### 7.2 Qualitative Comparison With U-Net
+
+A direct qualitative comparison was performed using four identical Oxford-IIIT Pet TEST images, with original TEST indices:
+
+- 0
+- 100
+- 500
+- 2000
+
+Student 4 exported binary U-Net predictions using the final epoch-20 checkpoint with normal preprocessing. Each mask was saved as a 256 × 256 PNG, with 0 representing background and 255 representing pet foreground.
+
+The corresponding Mask R-CNN predictions were generated using the selected epoch-7 checkpoint.
+
+For every selected image, the comparison figure shows four columns:
+
+1. Original RGB image
+2. Ground-truth pet mask
+3. Student 4's U-Net prediction
+4. Student 5's Mask R-CNN prediction
+
+Ground-truth border pixels are shown in gold and excluded from the Pet IoU calculation.
+
+The Mask R-CNN predictions used FP32 inference, detection score threshold 0.90, and mask probability threshold 0.30.
+
+**Per-image qualitative comparison results:**
+
+| Original TEST index | U-Net Pet IoU | Mask R-CNN Pet IoU | Difference |
+|---|---:|---:|---:|
+| 0 | 89.4902% | **96.4664%** | +6.9762 pp |
+| 100 | 81.7018% | **84.5212%** | +2.8194 pp |
+| 500 | 90.0245% | **96.8915%** | +6.8670 pp |
+| 2000 | 96.0480% | **99.3578%** | +3.3098 pp |
+
+Mask R-CNN achieved higher Pet IoU on all four selected TEST examples.
+
+For TEST image 0, Mask R-CNN improved the cat segmentation IoU from 89.49% to 96.47%.
+
+For TEST image 100, both models experienced greater difficulty segmenting the dog, but Mask R-CNN retained a smaller advantage of approximately 2.82 percentage points.
+
+For TEST image 500, Mask R-CNN produced stronger overlap with the kitten foreground, improving Pet IoU by approximately 6.87 percentage points.
+
+For TEST image 2000, both models performed well on the kitten, while Mask R-CNN achieved approximately 99.36% Pet IoU.
+
+These examples illustrate differences in pet-region prediction quality between semantic and instance segmentation. They are representative visual examples rather than a substitute for the full TEST evaluation.
+
+**Figure reference:**
+
+`results/figures/instance_segmentation/unet_vs_maskrcnn_comparison.png`
+
+**Per-image results CSV:**
+
+`results/figures/instance_segmentation/unet_vs_maskrcnn_comparison.csv`
+
+### 7.3 Comparison Limitations
+
+Although both models were evaluated on identical TEST images, the training datasets were not completely identical.
+
+Student 4 trained U-Net on all 2,944 original TRAIN images, including seven images whose annotations did not contain pet foreground.
+
+Student 5 trained Mask R-CNN on 2,937 TRAIN images after excluding the same seven invalid annotations.
+
+Consequently, the observed accuracy difference reflects the combined effects of model architecture, training configuration, and dataset filtering.
+
+The comparison is valid as a same-TEST-image performance evaluation, but it is not a perfectly controlled architecture-only ablation experiment.
 
 ## 8. Inference Cost
 
@@ -160,9 +259,29 @@ The benchmark included model forward inference, detection filtering, mask combin
 
 Student 4's U-Net reported a mean latency of 6.388 ms/image and an estimated throughput of 156.54 FPS using an RTX 4050 Laptop GPU.
 
-Although U-Net had substantially lower measured latency, this comparison was conducted on different GPUs. Therefore, the timing difference cannot be attributed solely to the model architectures.
+Although U-Net had substantially lower measured latency, this comparison was conducted on different GPUs. Additionally, the original benchmark timing boundaries differed: the U-Net benchmark measured forward inference and argmax, whereas the Mask R-CNN benchmark also included instance-mask postprocessing.
+
+Therefore, the original timing difference cannot be attributed solely to the model architectures.
 
 The results illustrate an accuracy-versus-computational-cost tradeoff: Mask R-CNN achieved higher binary Pet IoU but required a larger model and greater measured inference time.
+
+### 8.1 Supplementary Same-Hardware Benchmark
+
+A supplementary benchmarking comparison was proposed using Student 4's NVIDIA RTX 4050 Laptop GPU.
+
+The intended common protocol is:
+
+- Identical real TEST images
+- Batch size 1
+- FP16 autocast
+- 50 warm-up iterations
+- 300 synchronized timed iterations
+- Consistent treatment of preprocessing and mask postprocessing
+- Reporting of mean latency, P95 latency, throughput, and GPU memory
+
+The original benchmark results remain valid as hardware-specific measurements.
+
+The supplementary same-hardware benchmark should be reported separately once its measurements are available. No RTX 4050 Mask R-CNN results are claimed here.
 
 ## 9. Qualitative Evaluation
 
@@ -170,19 +289,29 @@ Representative TEST examples were generated to compare original RGB images, grou
 
 Additional examples were generated for the background-only annotation problem to illustrate how incomplete ground truth can affect evaluation.
 
-**Figure references:** `final_test_predictions.png`, `invalid_annotation_examples.png`.
+A direct comparison between Student 4's U-Net and Student 5's Mask R-CNN was also generated for four identical TEST images. This figure shows the original image, ground truth, semantic segmentation prediction, and instance segmentation prediction side by side, with corresponding per-image Pet IoU.
+
+**Figure references:**
+
+- `results/figures/instance_segmentation/final_test_predictions.png`
+- `results/figures/instance_segmentation/invalid_annotation_examples.png`
+- `results/figures/instance_segmentation/unet_vs_maskrcnn_comparison.png`
 
 ## 10. Limitations
 
 The main limitations of this study were:
 
 - Fourteen incomplete foreground annotations were identified across TRAIN and TEST, potentially affecting model training and evaluation.
+- U-Net used all 2,944 original TRAIN images, while Mask R-CNN excluded seven invalid annotations and trained on 2,937 images.
+- Because the two models did not use identical training populations, the measured IoU improvement cannot be attributed exclusively to architecture.
 - The model was trained and evaluated using a single random seed.
 - GPU memory limitations required batch size 1 and constrained image processing resolution.
 - The COCO-pretrained Mask R-CNN was evaluated as a single pet-instance class, so it did not distinguish between different pet breeds.
 - The Oxford-IIIT Pet trimaps do not provide separate identities for multiple pets within the same image.
-- The semantic and instance models were benchmarked on different GPUs, limiting the strength of direct inference-speed conclusions.
+- The original semantic and instance models were benchmarked on different GPUs.
+- The original inference benchmarks also included different postprocessing operations, limiting the strength of direct latency comparisons.
 - Inference benchmarks excluded image-loading and host-to-device transfer overhead.
+- The direct qualitative comparison included four selected examples; the full TEST global IoU remains the primary accuracy measure.
 
 ## 11. Individual Contribution — Student 5
 
@@ -191,5 +320,9 @@ Student 5 was responsible for implementing and evaluating the Mask R-CNN instanc
 The work included dataset auditing, converting trimap masks into instance segmentation targets, generating bounding boxes, adapting the COCO-pretrained architecture, replacing the final predictors, implementing training and validation loops, tuning the learning rate and checkpoint epoch, calculating box and mask AP, selecting shared Pet IoU thresholds on VAL, and performing full TEST evaluation.
 
 Student 5 also implemented standardized GPU inference benchmarking, generated prediction visualizations and experimental figures, prepared the Mask R-CNN architecture diagram, and coordinated the shared binary Pet IoU comparison with Student 4.
+
+Following the quantitative evaluation, Student 5 incorporated Student 4's exported U-Net prediction masks and implemented the direct four-image qualitative comparison. The resulting figure and per-image IoU results document the difference between semantic and instance segmentation on identical TEST images.
+
+Student 5 also documented the difference in training dataset sizes and provided the final Mask R-CNN checkpoint, model implementation, and benchmarking scripts for a supplementary same-hardware inference comparison.
 
 All model-selection decisions were performed using validation data, with final TEST evaluation reported separately.
