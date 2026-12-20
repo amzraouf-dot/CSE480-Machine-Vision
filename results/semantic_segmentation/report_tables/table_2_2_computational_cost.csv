@@ -1,0 +1,9 @@
+Metric,Value
+Total parameters,24436659.00000000
+Selected training time (minutes),21.15042895
+Full TEST evaluation time (seconds),42.37830230
+Same-GPU mean latency (ms),7.16060800
+Same-GPU median latency (ms),7.17390000
+Same-GPU P95 latency (ms),8.60712499
+Same-GPU estimated FPS,139.65294567
+Peak allocated GPU memory (MiB),143.22265625

@@ -1,0 +1,9 @@
+matplotlib==3.11.2
+numpy==2.5.5
+opencv-python==5.1.0.95
+pandas==3.1.2
+pillow==13.0.0
+scikit-learn==1.10.0
+torch==2.11.0+cu128
+torchvision==0.26.0+cu128
+tqdm==4.70.2

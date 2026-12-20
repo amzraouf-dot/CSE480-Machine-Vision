@@ -1,0 +1,100 @@
+{
+    "gpu": "NVIDIA GeForce RTX 4050 Laptop GPU",
+    "pytorch": "2.11.0+cu128",
+    "torchvision": "0.26.0+cu128",
+    "precision": "FP16 autocast",
+    "batch_size": 1,
+    "warmup_iterations": 50,
+    "measured_iterations": 300,
+    "num_unique_test_images": 32,
+    "original_test_indices": [
+        0,
+        118,
+        236,
+        354,
+        473,
+        591,
+        709,
+        828,
+        946,
+        1064,
+        1183,
+        1301,
+        1419,
+        1538,
+        1656,
+        1774,
+        1893,
+        2011,
+        2129,
+        2248,
+        2366,
+        2484,
+        2603,
+        2721,
+        2839,
+        2958,
+        3076,
+        3194,
+        3313,
+        3431,
+        3549,
+        3668
+    ],
+    "binary_output_resolution": [
+        256,
+        256
+    ],
+    "cuda_synchronization": true,
+    "benchmark_order": [
+        "U-Net",
+        "Mask R-CNN"
+    ],
+    "included_in_timing": [
+        "Model forward pass",
+        "Model internal processing",
+        "Binary pet mask construction",
+        "Output mask resizing when required"
+    ],
+    "excluded_from_timing": [
+        "Image loading",
+        "External image preprocessing",
+        "CPU-to-GPU transfer",
+        "Model loading",
+        "File saving"
+    ],
+    "results": [
+        {
+            "model": "U-Net",
+            "checkpoint_epoch": 20,
+            "total_parameters": 24436659,
+            "mean_latency_ms": 8.233916666649748,
+            "median_latency_ms": 8.126499997160863,
+            "std_latency_ms": 1.8840104292861364,
+            "min_latency_ms": 5.811900002299808,
+            "max_latency_ms": 17.315699995378964,
+            "p95_latency_ms": 11.706714992760686,
+            "estimated_fps": 121.44888520069081,
+            "baseline_gpu_allocated_mib": 118.51708984375,
+            "peak_gpu_allocated_mib": 143.22265625,
+            "additional_peak_gpu_mib": 24.70556640625,
+            "peak_gpu_reserved_mib": 164.0
+        },
+        {
+            "model": "Mask R-CNN",
+            "checkpoint_epoch": 7,
+            "total_parameters": 43922395,
+            "mean_latency_ms": 31.561157332810883,
+            "median_latency_ms": 31.39979999832576,
+            "std_latency_ms": 5.219247108205378,
+            "min_latency_ms": 24.39740000409074,
+            "max_latency_ms": 57.472900007269345,
+            "p95_latency_ms": 40.264919992478106,
+            "estimated_fps": 31.684516174582832,
+            "baseline_gpu_allocated_mib": 246.0693359375,
+            "peak_gpu_allocated_mib": 344.96875,
+            "additional_peak_gpu_mib": 98.8994140625,
+            "peak_gpu_reserved_mib": 454.0
+        }
+    ]
+}

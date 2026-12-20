@@ -1,0 +1,5 @@
+{
+    "best_epoch": 14,
+    "best_val_miou": 0.8132879189149658,
+    "total_training_seconds": 827.6589140892029
+}

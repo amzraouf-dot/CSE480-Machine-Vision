@@ -1,0 +1,33 @@
+{
+    "model": "U-Net ResNet-34",
+    "checkpoint": "results\\semantic_segmentation\\tune_lr_low\\best_model.pth",
+    "evaluation_resolution": [
+        256,
+        256
+    ],
+    "foreground_label": 1,
+    "background_label": 2,
+    "ignored_label": 3,
+    "aggregation": "global_intersection_over_union",
+    "full_test": {
+        "num_images": 3669,
+        "intersection": 68258889,
+        "union": 73269034,
+        "pet_iou": 0.9316198846022727
+    },
+    "non_empty_foreground_subset": {
+        "num_images": 3662,
+        "intersection": 68258889,
+        "union": 73044490,
+        "pet_iou": 0.9344837509304261
+    },
+    "excluded_test_indices": [
+        1093,
+        1690,
+        1858,
+        2292,
+        2837,
+        2856,
+        3473
+    ]
+}

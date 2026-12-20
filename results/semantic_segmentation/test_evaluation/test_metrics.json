@@ -1,0 +1,11 @@
+{
+    "pixel_accuracy": 0.9352069479400893,
+    "mean_iou": 0.8125291576439678,
+    "pet_iou": 0.8856728092211978,
+    "background_iou": 0.9408360035721197,
+    "border_iou": 0.6110786601385859,
+    "loss": 0.194356601775651,
+    "num_images": 3669,
+    "checkpoint_epoch": 20,
+    "evaluation_time_seconds": 42.37830229999963
+}
