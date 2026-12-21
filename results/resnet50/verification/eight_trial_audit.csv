@@ -1,0 +1,9 @@
+trial,configuration,correct,incorrect,val_accuracy,val_macro_f1,best_epoch,epochs_completed,status,checkpoint_reloaded
+1,baseline,680,56,0.9239130434782609,0.9240804842217332,19,20,PASS,False
+2,trial2_low_lr,692,44,0.9402173913043478,0.9406613283558913,8,13,PASS,False
+3,trial3_high_lr,671,65,0.9116847826086957,0.9114183221110158,17,20,PASS,False
+4,trial4_high_wd,680,56,0.9239130434782609,0.9240959844966739,8,13,PASS,False
+5,trial5_very_low_lr,697,39,0.9470108695652174,0.9471967978582512,11,16,PASS,False
+6,trial6_intermediate_lr,687,49,0.9334239130434783,0.9333463522305767,8,13,PASS,False
+7,trial7_low_lr_high_wd,690,46,0.9375,0.9384080098297587,9,14,PASS,False
+8,trial8_low_lr_low_wd,693,43,0.9415760869565217,0.942335536597175,10,15,PASS,False

@@ -1,0 +1,737 @@
+val_position,trainval_index,actual_id,predicted_id,correct,actual_breed,predicted_breed
+0,61,1,1,True,American Bulldog,American Bulldog
+1,1483,29,29,True,Samoyed,Samoyed
+2,1881,0,0,True,Abyssinian,Abyssinian
+3,1527,30,30,True,Scottish Terrier,Scottish Terrier
+4,2673,16,16,True,Havanese,Havanese
+5,3576,34,34,True,Staffordshire Bull Terrier,Staffordshire Bull Terrier
+6,1907,1,1,True,American Bulldog,American Bulldog
+7,3073,24,24,True,Pomeranian,Pomeranian
+8,858,17,17,True,Japanese Chin,Japanese Chin
+9,2965,22,22,True,Newfoundland,Newfoundland
+10,3129,25,25,True,Pug,Pug
+11,1674,33,33,True,Sphynx,Sphynx
+12,996,20,20,True,Maine Coon,Maine Coon
+13,2775,18,18,True,Keeshond,Keeshond
+14,3295,29,29,True,Samoyed,Samoyed
+15,1970,2,2,True,American Pit Bull Terrier,American Pit Bull Terrier
+16,3306,29,29,True,Samoyed,Samoyed
+17,3548,34,34,True,Staffordshire Bull Terrier,Staffordshire Bull Terrier
+18,1,0,0,True,Abyssinian,Abyssinian
+19,1745,34,34,True,Staffordshire Bull Terrier,Staffordshire Bull Terrier
+20,549,11,11,True,Egyptian Mau,Egyptian Mau
+21,275,5,5,True,Bengal,Bengal
+22,2306,9,9,True,British Shorthair,British Shorthair
+23,2423,11,11,True,Egyptian Mau,Egyptian Mau
+24,2287,8,8,True,Boxer,Boxer
+25,3200,27,27,True,Russian Blue,Russian Blue
+26,2184,6,17,False,Birman,Japanese Chin
+27,270,5,5,True,Bengal,Bengal
+28,338,6,6,True,Birman,Birman
+29,2166,6,6,True,Birman,Birman
+30,3662,36,36,True,Yorkshire Terrier,Yorkshire Terrier
+31,3392,31,31,True,Shiba Inu,Shiba Inu
+32,2906,21,21,True,Miniature Pinscher,Miniature Pinscher
+33,3421,31,31,True,Shiba Inu,Shiba Inu
+34,3538,34,34,True,Staffordshire Bull Terrier,Staffordshire Bull Terrier
+35,3578,34,34,True,Staffordshire Bull Terrier,Staffordshire Bull Terrier
+36,2573,14,14,True,German Shorthaired,German Shorthaired
+37,1114,22,22,True,Newfoundland,Newfoundland
+38,2132,5,5,True,Bengal,Bengal
+39,1991,2,2,True,American Pit Bull Terrier,American Pit Bull Terrier
+40,2611,15,15,True,Great Pyrenees,Great Pyrenees
+41,1580,31,31,True,Shiba Inu,Shiba Inu
+42,1416,28,28,True,Saint Bernard,Saint Bernard
+43,2201,7,7,True,Bombay,Bombay
+44,951,19,19,True,Leonberger,Leonberger
+45,1238,24,24,True,Pomeranian,Pomeranian
+46,2813,19,19,True,Leonberger,Leonberger
+47,877,17,17,True,Japanese Chin,Japanese Chin
+48,344,6,6,True,Birman,Birman
+49,1038,20,20,True,Maine Coon,Maine Coon
+50,528,10,10,True,Chihuahua,Chihuahua
+51,2709,17,17,True,Japanese Chin,Japanese Chin
+52,3599,35,35,True,Wheaten Terrier,Wheaten Terrier
+53,782,15,15,True,Great Pyrenees,Great Pyrenees
+54,2763,18,18,True,Keeshond,Keeshond
+55,2776,18,18,True,Keeshond,Keeshond
+56,3505,33,33,True,Sphynx,Sphynx
+57,3272,28,28,True,Saint Bernard,Saint Bernard
+58,953,19,19,True,Leonberger,Leonberger
+59,1117,22,22,True,Newfoundland,Newfoundland
+60,1213,24,24,True,Pomeranian,Pomeranian
+61,1987,2,2,True,American Pit Bull Terrier,American Pit Bull Terrier
+62,981,19,19,True,Leonberger,Leonberger
+63,1175,23,23,True,Persian,Persian
+64,1942,1,1,True,American Bulldog,American Bulldog
+65,1943,1,1,True,American Bulldog,American Bulldog
+66,553,11,11,True,Egyptian Mau,Egyptian Mau
+67,2165,6,6,True,Birman,Birman
+68,1462,29,29,True,Samoyed,Samoyed
+69,2761,18,18,True,Keeshond,Keeshond
+70,402,8,8,True,Boxer,Boxer
+71,3025,23,23,True,Persian,Persian
+72,1153,23,23,True,Persian,Persian
+73,2958,22,22,True,Newfoundland,Newfoundland
+74,3000,23,23,True,Persian,Persian
+75,3504,33,33,True,Sphynx,Sphynx
+76,1369,27,9,False,Russian Blue,British Shorthair
+77,3546,34,34,True,Staffordshire Bull Terrier,Staffordshire Bull Terrier
+78,177,3,3,True,Basset Hound,Basset Hound
+79,3131,26,26,True,Ragdoll,Ragdoll
+80,2543,14,14,True,German Shorthaired,German Shorthaired
+81,1274,25,25,True,Pug,Pug
+82,682,13,13,True,English Setter,English Setter
+83,2338,9,9,True,British Shorthair,British Shorthair
+84,3495,33,33,True,Sphynx,Sphynx
+85,577,11,11,True,Egyptian Mau,Egyptian Mau
+86,2565,14,14,True,German Shorthaired,German Shorthaired
+87,3456,32,32,True,Siamese,Siamese
+88,3676,36,36,True,Yorkshire Terrier,Yorkshire Terrier
+89,3022,23,23,True,Persian,Persian
+90,794,15,15,True,Great Pyrenees,Great Pyrenees
+91,1948,2,2,True,American Pit Bull Terrier,American Pit Bull Terrier
+92,1620,32,6,False,Siamese,Birman
+93,1432,28,28,True,Saint Bernard,Saint Bernard
+94,1793,35,35,True,Wheaten Terrier,Wheaten Terrier
+95,1499,30,30,True,Scottish Terrier,Scottish Terrier
+96,1918,1,1,True,American Bulldog,American Bulldog
+97,3158,26,26,True,Ragdoll,Ragdoll
+98,1003,20,20,True,Maine Coon,Maine Coon
+99,3125,25,25,True,Pug,Pug
+100,629,12,12,True,English Cocker Spaniel,English Cocker Spaniel
+101,1355,27,27,True,Russian Blue,Russian Blue
+102,430,8,8,True,Boxer,Boxer
+103,2392,10,10,True,Chihuahua,Chihuahua
+104,3164,26,26,True,Ragdoll,Ragdoll
+105,1992,2,21,False,American Pit Bull Terrier,Miniature Pinscher
+106,2135,5,5,True,Bengal,Bengal
+107,828,16,16,True,Havanese,Havanese
+108,93,1,1,True,American Bulldog,American Bulldog
+109,2931,21,21,True,Miniature Pinscher,Miniature Pinscher
+110,84,1,1,True,American Bulldog,American Bulldog
+111,168,3,3,True,Basset Hound,Basset Hound
+112,1293,25,25,True,Pug,Pug
+113,1157,23,23,True,Persian,Persian
+114,2738,18,18,True,Keeshond,Keeshond
+115,2725,17,17,True,Japanese Chin,Japanese Chin
+116,3014,23,23,True,Persian,Persian
+117,1684,33,33,True,Sphynx,Sphynx
+118,2453,12,12,True,English Cocker Spaniel,English Cocker Spaniel
+119,239,4,3,False,Beagle,Basset Hound
+120,1768,35,35,True,Wheaten Terrier,Wheaten Terrier
+121,2929,21,21,True,Miniature Pinscher,Miniature Pinscher
+122,3554,34,34,True,Staffordshire Bull Terrier,Staffordshire Bull Terrier
+123,2063,4,4,True,Beagle,Beagle
+124,836,16,16,True,Havanese,Havanese
+125,3427,31,31,True,Shiba Inu,Shiba Inu
+126,2291,8,1,False,Boxer,American Bulldog
+127,1710,34,34,True,Staffordshire Bull Terrier,Staffordshire Bull Terrier
+128,2607,15,15,True,Great Pyrenees,Great Pyrenees
+129,284,5,11,False,Bengal,Egyptian Mau
+130,2451,12,12,True,English Cocker Spaniel,English Cocker Spaniel
+131,2238,7,7,True,Bombay,Bombay
+132,1764,35,35,True,Wheaten Terrier,Wheaten Terrier
+133,2922,21,21,True,Miniature Pinscher,Miniature Pinscher
+134,884,17,17,True,Japanese Chin,Japanese Chin
+135,2532,13,13,True,English Setter,English Setter
+136,3153,26,6,False,Ragdoll,Birman
+137,1287,25,25,True,Pug,Pug
+138,2295,9,9,True,British Shorthair,British Shorthair
+139,3625,35,35,True,Wheaten Terrier,Wheaten Terrier
+140,2510,13,13,True,English Setter,English Setter
+141,760,15,15,True,Great Pyrenees,Great Pyrenees
+142,3040,24,24,True,Pomeranian,Pomeranian
+143,3186,27,27,True,Russian Blue,Russian Blue
+144,82,1,1,True,American Bulldog,American Bulldog
+145,3304,29,29,True,Samoyed,Samoyed
+146,2223,7,7,True,Bombay,Bombay
+147,205,4,4,True,Beagle,Beagle
+148,987,19,19,True,Leonberger,Leonberger
+149,2579,14,14,True,German Shorthaired,German Shorthaired
+150,2778,18,18,True,Keeshond,Keeshond
+151,3506,33,33,True,Sphynx,Sphynx
+152,2081,4,4,True,Beagle,Beagle
+153,925,18,18,True,Keeshond,Keeshond
+154,1570,31,31,True,Shiba Inu,Shiba Inu
+155,3526,33,33,True,Sphynx,Sphynx
+156,985,19,19,True,Leonberger,Leonberger
+157,2913,21,21,True,Miniature Pinscher,Miniature Pinscher
+158,2684,16,16,True,Havanese,Havanese
+159,2317,9,9,True,British Shorthair,British Shorthair
+160,2120,5,5,True,Bengal,Bengal
+161,2637,16,16,True,Havanese,Havanese
+162,1132,22,22,True,Newfoundland,Newfoundland
+163,77,1,1,True,American Bulldog,American Bulldog
+164,727,14,14,True,German Shorthaired,German Shorthaired
+165,3329,29,29,True,Samoyed,Samoyed
+166,1514,30,30,True,Scottish Terrier,Scottish Terrier
+167,187,3,3,True,Basset Hound,Basset Hound
+168,3492,33,33,True,Sphynx,Sphynx
+169,1685,33,33,True,Sphynx,Sphynx
+170,3280,28,4,False,Saint Bernard,Beagle
+171,283,5,5,True,Bengal,Bengal
+172,2301,9,9,True,British Shorthair,British Shorthair
+173,3429,31,31,True,Shiba Inu,Shiba Inu
+174,594,11,11,True,Egyptian Mau,Egyptian Mau
+175,2399,11,11,True,Egyptian Mau,Egyptian Mau
+176,984,19,19,True,Leonberger,Leonberger
+177,3414,31,31,True,Shiba Inu,Shiba Inu
+178,83,1,1,True,American Bulldog,American Bulldog
+179,1050,21,21,True,Miniature Pinscher,Miniature Pinscher
+180,1640,32,32,True,Siamese,Siamese
+181,1089,21,21,True,Miniature Pinscher,Miniature Pinscher
+182,1564,31,31,True,Shiba Inu,Shiba Inu
+183,3254,28,28,True,Saint Bernard,Saint Bernard
+184,2491,13,13,True,English Setter,English Setter
+185,1220,24,24,True,Pomeranian,Pomeranian
+186,1317,26,26,True,Ragdoll,Ragdoll
+187,2231,7,7,True,Bombay,Bombay
+188,849,17,17,True,Japanese Chin,Japanese Chin
+189,2919,21,21,True,Miniature Pinscher,Miniature Pinscher
+190,354,7,7,True,Bombay,Bombay
+191,2021,3,3,True,Basset Hound,Basset Hound
+192,672,13,13,True,English Setter,English Setter
+193,1258,25,25,True,Pug,Pug
+194,559,11,11,True,Egyptian Mau,Egyptian Mau
+195,1826,36,36,True,Yorkshire Terrier,Yorkshire Terrier
+196,1128,22,22,True,Newfoundland,Newfoundland
+197,530,10,10,True,Chihuahua,Chihuahua
+198,2417,11,11,True,Egyptian Mau,Egyptian Mau
+199,1382,27,27,True,Russian Blue,Russian Blue
+200,860,17,17,True,Japanese Chin,Japanese Chin
+201,2279,8,8,True,Boxer,Boxer
+202,1254,25,25,True,Pug,Pug
+203,602,12,12,True,English Cocker Spaniel,English Cocker Spaniel
+204,624,12,12,True,English Cocker Spaniel,English Cocker Spaniel
+205,1073,21,21,True,Miniature Pinscher,Miniature Pinscher
+206,3581,35,35,True,Wheaten Terrier,Wheaten Terrier
+207,1778,35,35,True,Wheaten Terrier,Wheaten Terrier
+208,3513,33,33,True,Sphynx,Sphynx
+209,948,19,19,True,Leonberger,Leonberger
+210,1659,33,33,True,Sphynx,Sphynx
+211,2048,4,4,True,Beagle,Beagle
+212,2243,8,8,True,Boxer,Boxer
+213,1060,21,21,True,Miniature Pinscher,Miniature Pinscher
+214,1926,1,1,True,American Bulldog,American Bulldog
+215,1848,0,0,True,Abyssinian,Abyssinian
+216,1583,31,31,True,Shiba Inu,Shiba Inu
+217,957,19,19,True,Leonberger,Leonberger
+218,2927,21,21,True,Miniature Pinscher,Miniature Pinscher
+219,2267,8,8,True,Boxer,Boxer
+220,770,15,15,True,Great Pyrenees,Great Pyrenees
+221,3543,34,34,True,Staffordshire Bull Terrier,Staffordshire Bull Terrier
+222,2785,19,19,True,Leonberger,Leonberger
+223,627,12,12,True,English Cocker Spaniel,English Cocker Spaniel
+224,131,2,34,False,American Pit Bull Terrier,Staffordshire Bull Terrier
+225,1596,32,32,True,Siamese,Siamese
+226,1366,27,27,True,Russian Blue,Russian Blue
+227,670,13,13,True,English Setter,English Setter
+228,355,7,7,True,Bombay,Bombay
+229,2476,12,12,True,English Cocker Spaniel,English Cocker Spaniel
+230,1878,0,0,True,Abyssinian,Abyssinian
+231,2593,15,15,True,Great Pyrenees,Great Pyrenees
+232,3431,32,32,True,Siamese,Siamese
+233,469,9,9,True,British Shorthair,British Shorthair
+234,3290,29,29,True,Samoyed,Samoyed
+235,2209,7,7,True,Bombay,Bombay
+236,3567,34,1,False,Staffordshire Bull Terrier,American Bulldog
+237,720,14,14,True,German Shorthaired,German Shorthaired
+238,1327,26,26,True,Ragdoll,Ragdoll
+239,979,19,19,True,Leonberger,Leonberger
+240,97,1,1,True,American Bulldog,American Bulldog
+241,3622,35,35,True,Wheaten Terrier,Wheaten Terrier
+242,2643,16,16,True,Havanese,Havanese
+243,2169,6,6,True,Birman,Birman
+244,2758,18,18,True,Keeshond,Keeshond
+245,2364,10,10,True,Chihuahua,Chihuahua
+246,963,19,19,True,Leonberger,Leonberger
+247,3019,23,23,True,Persian,Persian
+248,171,3,3,True,Basset Hound,Basset Hound
+249,3673,36,36,True,Yorkshire Terrier,Yorkshire Terrier
+250,367,7,7,True,Bombay,Bombay
+251,1247,25,25,True,Pug,Pug
+252,537,10,10,True,Chihuahua,Chihuahua
+253,3328,29,29,True,Samoyed,Samoyed
+254,179,3,3,True,Basset Hound,Basset Hound
+255,599,12,12,True,English Cocker Spaniel,English Cocker Spaniel
+256,2782,18,18,True,Keeshond,Keeshond
+257,705,14,14,True,German Shorthaired,German Shorthaired
+258,278,5,5,True,Bengal,Bengal
+259,3451,32,32,True,Siamese,Siamese
+260,676,13,13,True,English Setter,English Setter
+261,3027,23,23,True,Persian,Persian
+262,2326,9,9,True,British Shorthair,British Shorthair
+263,29,0,0,True,Abyssinian,Abyssinian
+264,921,18,18,True,Keeshond,Keeshond
+265,2590,15,15,True,Great Pyrenees,Great Pyrenees
+266,1312,26,26,True,Ragdoll,Ragdoll
+267,1246,25,25,True,Pug,Pug
+268,915,18,18,True,Keeshond,Keeshond
+269,502,10,10,True,Chihuahua,Chihuahua
+270,2443,12,12,True,English Cocker Spaniel,English Cocker Spaniel
+271,801,16,16,True,Havanese,Havanese
+272,524,10,10,True,Chihuahua,Chihuahua
+273,1964,2,2,True,American Pit Bull Terrier,American Pit Bull Terrier
+274,215,4,4,True,Beagle,Beagle
+275,1525,30,30,True,Scottish Terrier,Scottish Terrier
+276,3477,32,32,True,Siamese,Siamese
+277,425,8,8,True,Boxer,Boxer
+278,3591,35,35,True,Wheaten Terrier,Wheaten Terrier
+279,2330,9,9,True,British Shorthair,British Shorthair
+280,2298,9,9,True,British Shorthair,British Shorthair
+281,2877,20,20,True,Maine Coon,Maine Coon
+282,3215,27,27,True,Russian Blue,Russian Blue
+283,414,8,8,True,Boxer,Boxer
+284,1917,1,1,True,American Bulldog,American Bulldog
+285,157,3,3,True,Basset Hound,Basset Hound
+286,212,4,4,True,Beagle,Beagle
+287,2985,23,23,True,Persian,Persian
+288,837,16,16,True,Havanese,Havanese
+289,3657,36,36,True,Yorkshire Terrier,Yorkshire Terrier
+290,2556,14,14,True,German Shorthaired,German Shorthaired
+291,1127,22,22,True,Newfoundland,Newfoundland
+292,2731,17,17,True,Japanese Chin,Japanese Chin
+293,3617,35,35,True,Wheaten Terrier,Wheaten Terrier
+294,2272,8,8,True,Boxer,Boxer
+295,3634,36,36,True,Yorkshire Terrier,Yorkshire Terrier
+296,651,13,13,True,English Setter,English Setter
+297,503,10,10,True,Chihuahua,Chihuahua
+298,1150,23,23,True,Persian,Persian
+299,791,15,4,False,Great Pyrenees,Beagle
+300,2006,3,3,True,Basset Hound,Basset Hound
+301,1633,32,26,False,Siamese,Ragdoll
+302,2396,11,11,True,Egyptian Mau,Egyptian Mau
+303,757,15,15,True,Great Pyrenees,Great Pyrenees
+304,843,16,16,True,Havanese,Havanese
+305,3402,31,31,True,Shiba Inu,Shiba Inu
+306,1803,36,36,True,Yorkshire Terrier,Yorkshire Terrier
+307,72,1,1,True,American Bulldog,American Bulldog
+308,1227,24,24,True,Pomeranian,Pomeranian
+309,1834,36,36,True,Yorkshire Terrier,Yorkshire Terrier
+310,1585,31,31,True,Shiba Inu,Shiba Inu
+311,1144,22,22,True,Newfoundland,Newfoundland
+312,3670,36,36,True,Yorkshire Terrier,Yorkshire Terrier
+313,3435,32,32,True,Siamese,Siamese
+314,2581,14,14,True,German Shorthaired,German Shorthaired
+315,2605,15,15,True,Great Pyrenees,Great Pyrenees
+316,1721,34,34,True,Staffordshire Bull Terrier,Staffordshire Bull Terrier
+317,2478,12,12,True,English Cocker Spaniel,English Cocker Spaniel
+318,2602,15,15,True,Great Pyrenees,Great Pyrenees
+319,2402,11,11,True,Egyptian Mau,Egyptian Mau
+320,1266,25,25,True,Pug,Pug
+321,2566,14,14,True,German Shorthaired,German Shorthaired
+322,57,1,1,True,American Bulldog,American Bulldog
+323,118,2,2,True,American Pit Bull Terrier,American Pit Bull Terrier
+324,2036,3,31,False,Basset Hound,Shiba Inu
+325,605,12,12,True,English Cocker Spaniel,English Cocker Spaniel
+326,3412,31,31,True,Shiba Inu,Shiba Inu
+327,1467,29,29,True,Samoyed,Samoyed
+328,3237,28,28,True,Saint Bernard,Saint Bernard
+329,2661,16,16,True,Havanese,Havanese
+330,3244,28,28,True,Saint Bernard,Saint Bernard
+331,3325,29,29,True,Samoyed,Samoyed
+332,1523,30,30,True,Scottish Terrier,Scottish Terrier
+333,2800,19,19,True,Leonberger,Leonberger
+334,927,18,18,True,Keeshond,Keeshond
+335,1018,20,20,True,Maine Coon,Maine Coon
+336,218,4,4,True,Beagle,Beagle
+337,3043,24,24,True,Pomeranian,Pomeranian
+338,3178,26,26,True,Ragdoll,Ragdoll
+339,1522,30,30,True,Scottish Terrier,Scottish Terrier
+340,3645,36,36,True,Yorkshire Terrier,Yorkshire Terrier
+341,1306,26,26,True,Ragdoll,Ragdoll
+342,3478,32,32,True,Siamese,Siamese
+343,892,17,17,True,Japanese Chin,Japanese Chin
+344,3080,24,24,True,Pomeranian,Pomeranian
+345,1888,0,5,False,Abyssinian,Bengal
+346,423,8,8,True,Boxer,Boxer
+347,784,15,15,True,Great Pyrenees,Great Pyrenees
+348,1207,24,24,True,Pomeranian,Pomeranian
+349,1034,20,20,True,Maine Coon,Maine Coon
+350,2712,17,17,True,Japanese Chin,Japanese Chin
+351,645,12,12,True,English Cocker Spaniel,English Cocker Spaniel
+352,2480,12,36,False,English Cocker Spaniel,Yorkshire Terrier
+353,1024,20,20,True,Maine Coon,Maine Coon
+354,3094,25,25,True,Pug,Pug
+355,3466,32,32,True,Siamese,Siamese
+356,1447,29,29,True,Samoyed,Samoyed
+357,1811,36,36,True,Yorkshire Terrier,Yorkshire Terrier
+358,1529,30,30,True,Scottish Terrier,Scottish Terrier
+359,2830,19,19,True,Leonberger,Leonberger
+360,589,11,11,True,Egyptian Mau,Egyptian Mau
+361,2595,15,15,True,Great Pyrenees,Great Pyrenees
+362,2162,6,6,True,Birman,Birman
+363,316,6,6,True,Birman,Birman
+364,598,12,12,True,English Cocker Spaniel,English Cocker Spaniel
+365,21,0,0,True,Abyssinian,Abyssinian
+366,1286,25,25,True,Pug,Pug
+367,814,16,16,True,Havanese,Havanese
+368,2836,20,20,True,Maine Coon,Maine Coon
+369,1320,26,26,True,Ragdoll,Ragdoll
+370,2604,15,15,True,Great Pyrenees,Great Pyrenees
+371,1722,34,34,True,Staffordshire Bull Terrier,Staffordshire Bull Terrier
+372,1808,36,36,True,Yorkshire Terrier,Yorkshire Terrier
+373,1088,21,21,True,Miniature Pinscher,Miniature Pinscher
+374,2672,16,16,True,Havanese,Havanese
+375,1741,34,34,True,Staffordshire Bull Terrier,Staffordshire Bull Terrier
+376,3640,36,16,False,Yorkshire Terrier,Havanese
+377,1162,23,23,True,Persian,Persian
+378,1130,22,22,True,Newfoundland,Newfoundland
+379,474,9,9,True,British Shorthair,British Shorthair
+380,3447,32,32,True,Siamese,Siamese
+381,1396,28,28,True,Saint Bernard,Saint Bernard
+382,3082,25,25,True,Pug,Pug
+383,535,10,10,True,Chihuahua,Chihuahua
+384,216,4,4,True,Beagle,Beagle
+385,1262,25,25,True,Pug,Pug
+386,874,17,17,True,Japanese Chin,Japanese Chin
+387,37,0,0,True,Abyssinian,Abyssinian
+388,2769,18,18,True,Keeshond,Keeshond
+389,3030,23,23,True,Persian,Persian
+390,2439,12,12,True,English Cocker Spaniel,English Cocker Spaniel
+391,2770,18,18,True,Keeshond,Keeshond
+392,569,11,11,True,Egyptian Mau,Egyptian Mau
+393,2241,7,7,True,Bombay,Bombay
+394,1835,36,36,True,Yorkshire Terrier,Yorkshire Terrier
+395,1591,31,31,True,Shiba Inu,Shiba Inu
+396,3446,32,32,True,Siamese,Siamese
+397,90,1,1,True,American Bulldog,American Bulldog
+398,1113,22,22,True,Newfoundland,Newfoundland
+399,1033,20,20,True,Maine Coon,Maine Coon
+400,897,18,18,True,Keeshond,Keeshond
+401,1829,36,36,True,Yorkshire Terrier,Yorkshire Terrier
+402,3127,25,25,True,Pug,Pug
+403,1305,26,26,True,Ragdoll,Ragdoll
+404,2868,20,20,True,Maine Coon,Maine Coon
+405,1399,28,28,True,Saint Bernard,Saint Bernard
+406,2140,5,5,True,Bengal,Bengal
+407,54,1,1,True,American Bulldog,American Bulldog
+408,960,19,19,True,Leonberger,Leonberger
+409,2103,5,11,False,Bengal,Egyptian Mau
+410,2841,20,20,True,Maine Coon,Maine Coon
+411,679,13,13,True,English Setter,English Setter
+412,2760,18,18,True,Keeshond,Keeshond
+413,3072,24,24,True,Pomeranian,Pomeranian
+414,2664,16,16,True,Havanese,Havanese
+415,2876,20,20,True,Maine Coon,Maine Coon
+416,3188,27,27,True,Russian Blue,Russian Blue
+417,1856,0,0,True,Abyssinian,Abyssinian
+418,246,4,4,True,Beagle,Beagle
+419,1070,21,21,True,Miniature Pinscher,Miniature Pinscher
+420,1508,30,30,True,Scottish Terrier,Scottish Terrier
+421,2,0,0,True,Abyssinian,Abyssinian
+422,2564,14,14,True,German Shorthaired,German Shorthaired
+423,472,9,9,True,British Shorthair,British Shorthair
+424,86,1,1,True,American Bulldog,American Bulldog
+425,2904,21,21,True,Miniature Pinscher,Miniature Pinscher
+426,2825,19,19,True,Leonberger,Leonberger
+427,1148,23,23,True,Persian,Persian
+428,1131,22,22,True,Newfoundland,Newfoundland
+429,370,7,7,True,Bombay,Bombay
+430,1883,0,0,True,Abyssinian,Abyssinian
+431,3517,33,33,True,Sphynx,Sphynx
+432,303,6,6,True,Birman,Birman
+433,1161,23,23,True,Persian,Persian
+434,2732,17,17,True,Japanese Chin,Japanese Chin
+435,3234,28,28,True,Saint Bernard,Saint Bernard
+436,1985,2,2,True,American Pit Bull Terrier,American Pit Bull Terrier
+437,1551,31,31,True,Shiba Inu,Shiba Inu
+438,3639,36,36,True,Yorkshire Terrier,Yorkshire Terrier
+439,2528,13,13,True,English Setter,English Setter
+440,14,0,0,True,Abyssinian,Abyssinian
+441,1950,2,2,True,American Pit Bull Terrier,American Pit Bull Terrier
+442,1325,26,26,True,Ragdoll,Ragdoll
+443,1965,2,2,True,American Pit Bull Terrier,American Pit Bull Terrier
+444,2764,18,18,True,Keeshond,Keeshond
+445,584,11,11,True,Egyptian Mau,Egyptian Mau
+446,2471,12,12,True,English Cocker Spaniel,English Cocker Spaniel
+447,2191,6,6,True,Birman,Birman
+448,1568,31,0,False,Shiba Inu,Abyssinian
+449,1895,0,0,True,Abyssinian,Abyssinian
+450,1867,0,0,True,Abyssinian,Abyssinian
+451,3635,36,36,True,Yorkshire Terrier,Yorkshire Terrier
+452,891,17,17,True,Japanese Chin,Japanese Chin
+453,2312,9,9,True,British Shorthair,British Shorthair
+454,3139,26,26,True,Ragdoll,Ragdoll
+455,2413,11,5,False,Egyptian Mau,Bengal
+456,3088,25,25,True,Pug,Pug
+457,1699,34,34,True,Staffordshire Bull Terrier,Staffordshire Bull Terrier
+458,2723,17,17,True,Japanese Chin,Japanese Chin
+459,663,13,13,True,English Setter,English Setter
+460,1504,30,30,True,Scottish Terrier,Scottish Terrier
+461,207,4,4,True,Beagle,Beagle
+462,808,16,16,True,Havanese,Havanese
+463,716,14,34,False,German Shorthaired,Staffordshire Bull Terrier
+464,683,13,15,False,English Setter,Great Pyrenees
+465,2304,9,9,True,British Shorthair,British Shorthair
+466,2792,19,19,True,Leonberger,Leonberger
+467,1520,30,30,True,Scottish Terrier,Scottish Terrier
+468,1507,30,30,True,Scottish Terrier,Scottish Terrier
+469,2521,13,13,True,English Setter,English Setter
+470,2058,4,4,True,Beagle,Beagle
+471,3296,29,29,True,Samoyed,Samoyed
+472,971,19,19,True,Leonberger,Leonberger
+473,1226,24,24,True,Pomeranian,Pomeranian
+474,596,12,12,True,English Cocker Spaniel,English Cocker Spaniel
+475,3281,29,29,True,Samoyed,Samoyed
+476,1686,33,33,True,Sphynx,Sphynx
+477,1365,27,9,False,Russian Blue,British Shorthair
+478,3205,27,27,True,Russian Blue,Russian Blue
+479,229,4,4,True,Beagle,Beagle
+480,1167,23,23,True,Persian,Persian
+481,579,11,11,True,Egyptian Mau,Egyptian Mau
+482,2009,3,3,True,Basset Hound,Basset Hound
+483,1450,29,29,True,Samoyed,Samoyed
+484,1215,24,24,True,Pomeranian,Pomeranian
+485,2597,15,15,True,Great Pyrenees,Great Pyrenees
+486,2840,20,20,True,Maine Coon,Maine Coon
+487,2205,7,7,True,Bombay,Bombay
+488,742,14,14,True,German Shorthaired,German Shorthaired
+489,585,11,11,True,Egyptian Mau,Egyptian Mau
+490,2055,4,4,True,Beagle,Beagle
+491,966,19,19,True,Leonberger,Leonberger
+492,533,10,10,True,Chihuahua,Chihuahua
+493,2031,3,3,True,Basset Hound,Basset Hound
+494,686,13,13,True,English Setter,English Setter
+495,1045,20,20,True,Maine Coon,Maine Coon
+496,3503,33,33,True,Sphynx,Sphynx
+497,2352,10,10,True,Chihuahua,Chihuahua
+498,2181,6,6,True,Birman,Birman
+499,3184,27,27,True,Russian Blue,Russian Blue
+500,710,14,14,True,German Shorthaired,German Shorthaired
+501,3607,35,35,True,Wheaten Terrier,Wheaten Terrier
+502,3677,36,36,True,Yorkshire Terrier,Yorkshire Terrier
+503,1740,34,34,True,Staffordshire Bull Terrier,Staffordshire Bull Terrier
+504,1166,23,23,True,Persian,Persian
+505,1647,33,33,True,Sphynx,Sphynx
+506,603,12,12,True,English Cocker Spaniel,English Cocker Spaniel
+507,2041,3,3,True,Basset Hound,Basset Hound
+508,1071,21,21,True,Miniature Pinscher,Miniature Pinscher
+509,2953,22,22,True,Newfoundland,Newfoundland
+510,197,3,3,True,Basset Hound,Basset Hound
+511,2375,10,10,True,Chihuahua,Chihuahua
+512,2596,15,15,True,Great Pyrenees,Great Pyrenees
+513,2153,6,6,True,Birman,Birman
+514,2253,8,1,False,Boxer,American Bulldog
+515,1516,30,30,True,Scottish Terrier,Scottish Terrier
+516,1339,26,26,True,Ragdoll,Ragdoll
+517,1559,31,31,True,Shiba Inu,Shiba Inu
+518,3530,34,34,True,Staffordshire Bull Terrier,Staffordshire Bull Terrier
+519,557,11,11,True,Egyptian Mau,Egyptian Mau
+520,176,3,3,True,Basset Hound,Basset Hound
+521,2682,16,16,True,Havanese,Havanese
+522,376,7,7,True,Bombay,Bombay
+523,335,6,6,True,Birman,Birman
+524,1208,24,24,True,Pomeranian,Pomeranian
+525,1430,28,28,True,Saint Bernard,Saint Bernard
+526,2343,10,21,False,Chihuahua,Miniature Pinscher
+527,1541,30,30,True,Scottish Terrier,Scottish Terrier
+528,350,7,7,True,Bombay,Bombay
+529,1168,23,23,True,Persian,Persian
+530,295,5,11,False,Bengal,Egyptian Mau
+531,662,13,13,True,English Setter,English Setter
+532,3574,34,34,True,Staffordshire Bull Terrier,Staffordshire Bull Terrier
+533,470,9,9,True,British Shorthair,British Shorthair
+534,1039,20,20,True,Maine Coon,Maine Coon
+535,756,15,15,True,Great Pyrenees,Great Pyrenees
+536,1951,2,8,False,American Pit Bull Terrier,Boxer
+537,788,15,15,True,Great Pyrenees,Great Pyrenees
+538,2734,17,17,True,Japanese Chin,Japanese Chin
+539,1963,2,2,True,American Pit Bull Terrier,American Pit Bull Terrier
+540,421,8,8,True,Boxer,Boxer
+541,1484,29,29,True,Samoyed,Samoyed
+542,1142,22,22,True,Newfoundland,Newfoundland
+543,318,6,6,True,Birman,Birman
+544,1201,24,24,True,Pomeranian,Pomeranian
+545,1419,28,28,True,Saint Bernard,Saint Bernard
+546,1434,28,28,True,Saint Bernard,Saint Bernard
+547,2050,4,1,False,Beagle,American Bulldog
+548,3213,27,27,True,Russian Blue,Russian Blue
+549,1623,32,32,True,Siamese,Siamese
+550,3604,35,35,True,Wheaten Terrier,Wheaten Terrier
+551,1310,26,26,True,Ragdoll,Ragdoll
+552,2462,12,12,True,English Cocker Spaniel,English Cocker Spaniel
+553,398,7,7,True,Bombay,Bombay
+554,1617,32,32,True,Siamese,Siamese
+555,538,10,10,True,Chihuahua,Chihuahua
+556,2534,13,13,True,English Setter,English Setter
+557,2113,5,5,True,Bengal,Bengal
+558,1436,28,28,True,Saint Bernard,Saint Bernard
+559,941,18,18,True,Keeshond,Keeshond
+560,1040,20,20,True,Maine Coon,Maine Coon
+561,872,17,17,True,Japanese Chin,Japanese Chin
+562,330,6,6,True,Birman,Birman
+563,2211,7,7,True,Bombay,Bombay
+564,2900,21,21,True,Miniature Pinscher,Miniature Pinscher
+565,1882,0,0,True,Abyssinian,Abyssinian
+566,1999,3,3,True,Basset Hound,Basset Hound
+567,1335,26,26,True,Ragdoll,Ragdoll
+568,2053,4,4,True,Beagle,Beagle
+569,1441,28,28,True,Saint Bernard,Saint Bernard
+570,1498,30,30,True,Scottish Terrier,Scottish Terrier
+571,3048,24,24,True,Pomeranian,Pomeranian
+572,1361,27,27,True,Russian Blue,Russian Blue
+573,2509,13,13,True,English Setter,English Setter
+574,375,7,7,True,Bombay,Bombay
+575,2718,17,17,True,Japanese Chin,Japanese Chin
+576,2248,8,8,True,Boxer,Boxer
+577,2089,4,4,True,Beagle,Beagle
+578,928,18,18,True,Keeshond,Keeshond
+579,1601,32,32,True,Siamese,Siamese
+580,1772,35,35,True,Wheaten Terrier,Wheaten Terrier
+581,835,16,16,True,Havanese,Havanese
+582,2647,16,16,True,Havanese,Havanese
+583,2715,17,17,True,Japanese Chin,Japanese Chin
+584,1511,30,30,True,Scottish Terrier,Scottish Terrier
+585,588,11,11,True,Egyptian Mau,Egyptian Mau
+586,261,5,5,True,Bengal,Bengal
+587,935,18,18,True,Keeshond,Keeshond
+588,1082,21,21,True,Miniature Pinscher,Miniature Pinscher
+589,847,17,17,True,Japanese Chin,Japanese Chin
+590,2933,21,21,True,Miniature Pinscher,Miniature Pinscher
+591,1986,2,2,True,American Pit Bull Terrier,American Pit Bull Terrier
+592,2259,8,8,True,Boxer,Boxer
+593,251,5,5,True,Bengal,Bengal
+594,1057,21,21,True,Miniature Pinscher,Miniature Pinscher
+595,2247,8,8,True,Boxer,Boxer
+596,2128,5,11,False,Bengal,Egyptian Mau
+597,1383,27,27,True,Russian Blue,Russian Blue
+598,1575,31,0,False,Shiba Inu,Abyssinian
+599,1116,22,22,True,Newfoundland,Newfoundland
+600,1283,25,25,True,Pug,Pug
+601,1143,22,22,True,Newfoundland,Newfoundland
+602,2377,10,10,True,Chihuahua,Chihuahua
+603,3339,30,30,True,Scottish Terrier,Scottish Terrier
+604,2519,13,13,True,English Setter,English Setter
+605,1870,0,0,True,Abyssinian,Abyssinian
+606,454,9,9,True,British Shorthair,British Shorthair
+607,3646,36,36,True,Yorkshire Terrier,Yorkshire Terrier
+608,2554,14,14,True,German Shorthaired,German Shorthaired
+609,3502,33,33,True,Sphynx,Sphynx
+610,1110,22,22,True,Newfoundland,Newfoundland
+611,1255,25,25,True,Pug,Pug
+612,2335,9,9,True,British Shorthair,British Shorthair
+613,3059,24,24,True,Pomeranian,Pomeranian
+614,721,14,14,True,German Shorthaired,German Shorthaired
+615,3264,28,28,True,Saint Bernard,Saint Bernard
+616,3135,26,26,True,Ragdoll,Ragdoll
+617,3452,32,32,True,Siamese,Siamese
+618,3225,27,27,True,Russian Blue,Russian Blue
+619,101,2,2,True,American Pit Bull Terrier,American Pit Bull Terrier
+620,481,9,9,True,British Shorthair,British Shorthair
+621,1996,3,3,True,Basset Hound,Basset Hound
+622,3480,33,33,True,Sphynx,Sphynx
+623,2354,10,10,True,Chihuahua,Chihuahua
+624,2186,6,6,True,Birman,Birman
+625,571,11,11,True,Egyptian Mau,Egyptian Mau
+626,2047,4,4,True,Beagle,Beagle
+627,1629,32,32,True,Siamese,Siamese
+628,3579,34,34,True,Staffordshire Bull Terrier,Staffordshire Bull Terrier
+629,285,5,5,True,Bengal,Bengal
+630,3179,26,6,False,Ragdoll,Birman
+631,2297,9,9,True,British Shorthair,British Shorthair
+632,687,13,13,True,English Setter,English Setter
+633,1444,28,1,False,Saint Bernard,American Bulldog
+634,1855,0,0,True,Abyssinian,Abyssinian
+635,3424,31,31,True,Shiba Inu,Shiba Inu
+636,123,2,21,False,American Pit Bull Terrier,Miniature Pinscher
+637,3300,29,29,True,Samoyed,Samoyed
+638,707,14,14,True,German Shorthaired,German Shorthaired
+639,56,1,1,True,American Bulldog,American Bulldog
+640,2622,15,15,True,Great Pyrenees,Great Pyrenees
+641,3123,25,25,True,Pug,Pug
+642,1461,29,29,True,Samoyed,Samoyed
+643,2283,8,1,False,Boxer,American Bulldog
+644,1599,32,32,True,Siamese,Siamese
+645,3230,27,27,True,Russian Blue,Russian Blue
+646,2879,20,20,True,Maine Coon,Maine Coon
+647,1485,29,29,True,Samoyed,Samoyed
+648,2004,3,3,True,Basset Hound,Basset Hound
+649,3222,27,27,True,Russian Blue,Russian Blue
+650,360,7,7,True,Bombay,Bombay
+651,2675,16,16,True,Havanese,Havanese
+652,3389,31,17,False,Shiba Inu,Japanese Chin
+653,3349,30,30,True,Scottish Terrier,Scottish Terrier
+654,1496,30,30,True,Scottish Terrier,Scottish Terrier
+655,1655,33,33,True,Sphynx,Sphynx
+656,2156,6,26,False,Birman,Ragdoll
+657,170,3,3,True,Basset Hound,Basset Hound
+658,452,9,9,True,British Shorthair,British Shorthair
+659,1771,35,35,True,Wheaten Terrier,Wheaten Terrier
+660,3270,28,28,True,Saint Bernard,Saint Bernard
+661,3408,31,31,True,Shiba Inu,Shiba Inu
+662,1349,27,27,True,Russian Blue,Russian Blue
+663,1660,33,33,True,Sphynx,Sphynx
+664,1941,1,1,True,American Bulldog,American Bulldog
+665,137,2,2,True,American Pit Bull Terrier,American Pit Bull Terrier
+666,3610,35,35,True,Wheaten Terrier,Wheaten Terrier
+667,2995,23,23,True,Persian,Persian
+668,2884,20,20,True,Maine Coon,Maine Coon
+669,3593,35,35,True,Wheaten Terrier,Wheaten Terrier
+670,711,14,14,True,German Shorthaired,German Shorthaired
+671,204,4,4,True,Beagle,Beagle
+672,116,2,2,True,American Pit Bull Terrier,American Pit Bull Terrier
+673,2370,10,10,True,Chihuahua,Chihuahua
+674,2294,9,9,True,British Shorthair,British Shorthair
+675,100,2,1,False,American Pit Bull Terrier,American Bulldog
+676,3090,25,25,True,Pug,Pug
+677,1106,22,22,True,Newfoundland,Newfoundland
+678,2149,6,6,True,Birman,Birman
+679,867,17,17,True,Japanese Chin,Japanese Chin
+680,2232,7,7,True,Bombay,Bombay
+681,3472,32,32,True,Siamese,Siamese
+682,3058,24,24,True,Pomeranian,Pomeranian
+683,2087,4,4,True,Beagle,Beagle
+684,2183,6,6,True,Birman,Birman
+685,1093,21,21,True,Miniature Pinscher,Miniature Pinscher
+686,23,0,20,False,Abyssinian,Maine Coon
+687,1859,0,0,True,Abyssinian,Abyssinian
+688,3511,33,33,True,Sphynx,Sphynx
+689,3343,30,30,True,Scottish Terrier,Scottish Terrier
+690,3582,35,35,True,Wheaten Terrier,Wheaten Terrier
+691,20,0,0,True,Abyssinian,Abyssinian
+692,3315,29,29,True,Samoyed,Samoyed
+693,516,10,10,True,Chihuahua,Chihuahua
+694,2939,22,22,True,Newfoundland,Newfoundland
+695,448,8,8,True,Boxer,Boxer
+696,256,5,5,True,Bengal,Bengal
+697,2683,16,16,True,Havanese,Havanese
+698,1725,34,34,True,Staffordshire Bull Terrier,Staffordshire Bull Terrier
+699,2832,19,19,True,Leonberger,Leonberger
+700,3180,26,26,True,Ragdoll,Ragdoll
+701,3580,35,35,True,Wheaten Terrier,Wheaten Terrier
+702,1812,36,36,True,Yorkshire Terrier,Yorkshire Terrier
+703,406,8,8,True,Boxer,Boxer
+704,1760,35,35,True,Wheaten Terrier,Wheaten Terrier
+705,3287,29,29,True,Samoyed,Samoyed
+706,1506,30,30,True,Scottish Terrier,Scottish Terrier
+707,2014,3,3,True,Basset Hound,Basset Hound
+708,3204,27,27,True,Russian Blue,Russian Blue
+709,1701,34,34,True,Staffordshire Bull Terrier,Staffordshire Bull Terrier
+710,143,2,2,True,American Pit Bull Terrier,American Pit Bull Terrier
+711,153,3,3,True,Basset Hound,Basset Hound
+712,1240,24,24,True,Pomeranian,Pomeranian
+713,1313,26,26,True,Ragdoll,Ragdoll
+714,512,10,2,False,Chihuahua,American Pit Bull Terrier
+715,441,8,8,True,Boxer,Boxer
+716,840,16,16,True,Havanese,Havanese
+717,3584,35,35,True,Wheaten Terrier,Wheaten Terrier
+718,1197,24,24,True,Pomeranian,Pomeranian
+719,2126,5,5,True,Bengal,Bengal
+720,3075,24,24,True,Pomeranian,Pomeranian
+721,1400,28,28,True,Saint Bernard,Saint Bernard
+722,3250,28,28,True,Saint Bernard,Saint Bernard
+723,2555,14,14,True,German Shorthaired,German Shorthaired
+724,2955,22,22,True,Newfoundland,Newfoundland
+725,2119,5,5,True,Bengal,Bengal
+726,540,10,10,True,Chihuahua,Chihuahua
+727,3028,23,23,True,Persian,Persian
+728,2867,20,20,True,Maine Coon,Maine Coon
+729,2571,14,14,True,German Shorthaired,German Shorthaired
+730,2504,13,13,True,English Setter,English Setter
+731,312,6,6,True,Birman,Birman
+732,2864,20,20,True,Maine Coon,Maine Coon
+733,257,5,5,True,Bengal,Bengal
+734,382,7,7,True,Bombay,Bombay
+735,1371,27,27,True,Russian Blue,Russian Blue
