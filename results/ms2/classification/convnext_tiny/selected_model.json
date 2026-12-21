@@ -1,0 +1,17 @@
+{
+  "architecture": "convnext_tiny",
+  "selected_trial": 6,
+  "initial_lr": 5e-05,
+  "weight_decay": 0.0001,
+  "val_accuracy": 0.9660326086956522,
+  "val_macro_f1": 0.9661944986525731,
+  "best_epoch": 8,
+  "epochs_completed": 13,
+  "checkpoint": "results/ms2/classification/convnext_tiny/trials/trial_06/best_weights.pt",
+  "checkpoint_sha256": "7a8bacb08086951426377b9c841419d3cdf187381bca04877e2e0e3554617a4a",
+  "selection_dataset": "VAL",
+  "selection_rule": "VAL accuracy, macro-F1, comparable inference time",
+  "test_evaluated": false,
+  "initial_trials_completed": 8,
+  "selection_scope": "Best initial ConvNeXt-Tiny configuration"
+}

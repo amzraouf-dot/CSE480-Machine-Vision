@@ -1,0 +1,19 @@
+{
+  "model": "convnext_tiny",
+  "weights": "torchvision ImageNet-1K V1",
+  "num_classes": 37,
+  "seed": 42,
+  "device": "cuda",
+  "precision": "FP32",
+  "best_epoch": 7,
+  "epochs_completed": 12,
+  "best_val_accuracy": 0.9592391304347826,
+  "best_val_macro_f1": 0.9595417765677465,
+  "val_inference_ms_per_image": 1.9669012225400049,
+  "train_wall_time_seconds": 771.8291160999797,
+  "weights_size_mib": 106.29839992523193,
+  "total_parameters": 27848581,
+  "trainable_parameters": 27848581,
+  "inference_scope": "forward pass only (data resident on device), GPU synchronized",
+  "training_scope": "model training + validation + best-checkpoint VAL inference, excludes downloading"
+}

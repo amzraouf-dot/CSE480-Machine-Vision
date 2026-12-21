@@ -1,0 +1,19 @@
+actual_breed,predicted_breed,error_count
+Ragdoll,Birman,5
+Boxer,American Bulldog,3
+Abyssinian,Maine Coon,2
+Abyssinian,Bengal,1
+American Pit Bull Terrier,Miniature Pinscher,1
+American Bulldog,American Pit Bull Terrier,1
+Basset Hound,Shiba Inu,1
+Boxer,Staffordshire Bull Terrier,1
+Chihuahua,American Pit Bull Terrier,1
+American Pit Bull Terrier,American Bulldog,1
+Chihuahua,Miniature Pinscher,1
+Egyptian Mau,Bengal,1
+English Setter,Great Pyrenees,1
+Great Pyrenees,Saint Bernard,1
+Russian Blue,British Shorthair,1
+Shiba Inu,Saint Bernard,1
+Siamese,Birman,1
+Staffordshire Bull Terrier,American Pit Bull Terrier,1
