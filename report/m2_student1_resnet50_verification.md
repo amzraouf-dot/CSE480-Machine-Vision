@@ -23,11 +23,13 @@ The latter corresponds to 19 fewer errors, a relative reduction of 32.76%.
 These are descriptive results from the same validation split and a single seed,
 not estimates of independent test performance or statistical significance.
 
-The largest directed error pairs by zero-based label ID were 5→11 (4 cases),
-8→1 (3 cases), and 2→21, 26→6, 27→9 and 31→0 (2 cases each).
-The committed per-class metrics, complete confusion-pair table and prediction
-index table enable reproduction. Breed names and image samples are resolved
-from the original dataset in the GPU notebook rather than assumed.
+The most frequent errors were Bengal → Egyptian Mau (4), Boxer → American
+Bulldog (3), American Pit Bull Terrier → Miniature Pinscher (2),
+Ragdoll → Birman (2), Russian Blue → British Shorthair (2), and
+Shiba Inu → Abyssinian (2). The 30 directed error pairs account for all 39
+errors. Breed names were resolved using the original dataset. The named
+predictions, full error table and six correct/six incorrect examples are
+included in the verification artifacts.
 
 ## Computational cost
 
@@ -37,20 +39,37 @@ synchronized T4 forward-pass validation timing (batch 16). The MS1 KNN
 prediction timing of 0.3407 ms/image excluded feature extraction; it is not
 comparable with the neural-network forward time. No speedup is claimed.
 
-## Remaining execution: checkpoint and GPU benchmark
+## Checkpoint reproduction and GPU benchmark (completed)
 
-The audit above does **not** reload the model; the selected weights remain
-in the owner's Google Drive. Run
-`notebooks/student1_ms2_gpu_verification.ipynb` on a GPU with that checkpoint.
-It strictly loads the weights, fingerprints the file, checks the recovery
-checkpoint when available, repeats prediction on the exact VAL indices,
-compares every output with the saved predictions, and generates named error
-analysis and correct/incorrect example figures. It measures synchronized
-batch-1 and batch-16 forward-only latency with 30 warmups and 100 measured
-iterations per batch. Report the actual GPU, software versions and timing
-scope; comparisons across GPUs are not controlled.
+The original Trial 5 checkpoint was strictly reloaded in Google Colab on
+a Tesla T4. The recovery checkpoint's stored best weights matched exactly,
+and all 736 validation predictions and the confusion matrix were reproduced
+without a mismatch. Accuracy and macro-F1 were 94.7011% and 94.7197%.
+The selected checkpoint is 94,642,815 bytes (90.2584 MiB); its SHA-256 is
+`2c12df9845872f39d52234a5270d83c60499fb63270ab4de71f02d509e856fa6`.
 
-The GPU outputs must be collected and committed before claiming exact
-checkpoint reproduction or fresh benchmark completion. The separate
-`notebooks/student1_ms2_demo.ipynb` and HTML export demonstrate the executed
-saved-results audit without needing a GPU.
+Benchmark environment: Tesla T4, PyTorch 2.14.1+cu130, torchvision
+0.29.1+cu130, CUDA 13.0, Python 3.13.18, FP32, 224×224 input. Each batch
+size used 30 warm-up iterations and 100 measured iterations. Timings are
+synchronized GPU forward-pass measurements with synthetic inputs and exclude
+data loading and host-to-device transfer.
+
+| Batch size | Mean batch latency (ms) | Mean ms/image | Throughput (images/s) | P95 batch latency (ms) |
+|---:|---:|---:|---:|---:|
+| 1 | 9.2980 | 9.2980 | 107.55 | 11.4971 |
+| 16 | 46.9682 | 2.9355 | 340.66 | 47.2105 |
+
+Batch 16 improves measured throughput by approximately 3.17× compared with
+batch 1, while increasing total batch latency. These synthetic-input timings
+are separate from the earlier validation forward-pass timing. Direct
+cross-architecture speed comparisons require a common GPU and timing protocol.
+
+Evidence: `results/resnet50/verification/checkpoint_verification.json`,
+`inference_benchmark.json`, `classification_error_analysis.csv`,
+`correct_predictions.png`, and `incorrect_predictions.png` in the same directory.
+The separate executed saved-results demonstration remains available as
+`notebooks/student1_ms2_demo.ipynb` and its HTML export; the GPU verification
+notebook provides the procedure for reproducing the Colab outputs.
+
+No TEST images were evaluated. Team-level architecture selection and final
+TEST evaluation remain separate.

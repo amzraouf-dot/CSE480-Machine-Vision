@@ -1,0 +1,86 @@
+[
+  {
+    "val_position": 0,
+    "trainval_index": 61,
+    "actual": "American Bulldog",
+    "predicted": "American Bulldog",
+    "correct": true
+  },
+  {
+    "val_position": 1,
+    "trainval_index": 1483,
+    "actual": "Samoyed",
+    "predicted": "Samoyed",
+    "correct": true
+  },
+  {
+    "val_position": 2,
+    "trainval_index": 1881,
+    "actual": "Abyssinian",
+    "predicted": "Abyssinian",
+    "correct": true
+  },
+  {
+    "val_position": 3,
+    "trainval_index": 1527,
+    "actual": "Scottish Terrier",
+    "predicted": "Scottish Terrier",
+    "correct": true
+  },
+  {
+    "val_position": 4,
+    "trainval_index": 2673,
+    "actual": "Havanese",
+    "predicted": "Havanese",
+    "correct": true
+  },
+  {
+    "val_position": 5,
+    "trainval_index": 3576,
+    "actual": "Staffordshire Bull Terrier",
+    "predicted": "Staffordshire Bull Terrier",
+    "correct": true
+  },
+  {
+    "val_position": 26,
+    "trainval_index": 2184,
+    "actual": "Birman",
+    "predicted": "Japanese Chin",
+    "correct": false
+  },
+  {
+    "val_position": 76,
+    "trainval_index": 1369,
+    "actual": "Russian Blue",
+    "predicted": "British Shorthair",
+    "correct": false
+  },
+  {
+    "val_position": 92,
+    "trainval_index": 1620,
+    "actual": "Siamese",
+    "predicted": "Birman",
+    "correct": false
+  },
+  {
+    "val_position": 105,
+    "trainval_index": 1992,
+    "actual": "American Pit Bull Terrier",
+    "predicted": "Miniature Pinscher",
+    "correct": false
+  },
+  {
+    "val_position": 119,
+    "trainval_index": 239,
+    "actual": "Beagle",
+    "predicted": "Basset Hound",
+    "correct": false
+  },
+  {
+    "val_position": 126,
+    "trainval_index": 2291,
+    "actual": "Boxer",
+    "predicted": "American Bulldog",
+    "correct": false
+  }
+]

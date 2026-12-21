@@ -134,6 +134,10 @@ The best Milestone 1 validation model had 678 correct and 58 incorrect.
 See `report/m2_student1_resnet50_verification.md` for the detailed analysis,
 `results/resnet50/verification/` for audited data, and
 `notebooks/student1_ms2_demo.ipynb` for the executed saved-results demonstration.
-Fresh checkpoint reproduction and GPU benchmark results are pending execution
-of `notebooks/student1_ms2_gpu_verification.ipynb` with the original Drive
-checkpoint. No TEST images were evaluated.
+The GPU notebook was subsequently executed with the original Drive checkpoint
+on a Tesla T4. The recovered best weights matched, all 736 validation
+predictions were reproduced exactly, and the confusion matrix matched.
+Synchronized forward-only FP32 benchmarks measured 9.2980 ms/image (batch 1)
+and 2.9355 ms/image (batch 16), with throughput of 107.55 and 340.66 images/s.
+Named breed-level error analysis and example figures were also generated.
+No TEST images were evaluated.

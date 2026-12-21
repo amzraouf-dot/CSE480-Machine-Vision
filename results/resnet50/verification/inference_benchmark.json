@@ -1,0 +1,41 @@
+{
+  "model": "resnet50",
+  "selected_trial": 5,
+  "checkpoint_sha256": "2c12df9845872f39d52234a5270d83c60499fb63270ab4de71f02d509e856fa6",
+  "gpu": "Tesla T4",
+  "torch_version": "2.14.1+cu130",
+  "torchvision_version": "0.29.1+cu130",
+  "cuda_version": "13.0",
+  "precision": "FP32",
+  "tf32_matmul": false,
+  "tf32_cudnn": true,
+  "input_resolution": [
+    224,
+    224
+  ],
+  "input_type": "synthetic tensors",
+  "timing_scope": "GPU forward only; synchronized; excludes loading/transfers",
+  "results": [
+    {
+      "batch_size": 1,
+      "warmup_iterations": 30,
+      "measured_iterations": 100,
+      "mean_batch_latency_ms": 9.297990240000615,
+      "median_batch_latency_ms": 8.903244000009636,
+      "p95_batch_latency_ms": 11.497069000023428,
+      "mean_ms_per_image": 9.297990240000615,
+      "images_per_second": 107.55012364907944
+    },
+    {
+      "batch_size": 16,
+      "warmup_iterations": 30,
+      "measured_iterations": 100,
+      "mean_batch_latency_ms": 46.968209630000786,
+      "median_batch_latency_ms": 47.005976500003044,
+      "p95_batch_latency_ms": 47.21045309999852,
+      "mean_ms_per_image": 2.935513101875049,
+      "images_per_second": 340.6559484818015
+    }
+  ],
+  "test_evaluated": false
+}
