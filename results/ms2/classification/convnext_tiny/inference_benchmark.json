@@ -1,0 +1,42 @@
+{
+  "model": "convnext_tiny",
+  "selected_trial": 6,
+  "checkpoint_sha256": "7a8bacb08086951426377b9c841419d3cdf187381bca04877e2e0e3554617a4a",
+  "gpu": "NVIDIA GeForce RTX 5060 Laptop GPU",
+  "torch_version": "2.11.0+cu128",
+  "cuda_version": "12.8",
+  "precision": "FP32",
+  "tf32_matmul": false,
+  "tf32_cudnn": true,
+  "input_resolution": [
+    224,
+    224
+  ],
+  "input_type": "synthetic tensors",
+  "timing_scope": "GPU forward pass only; synchronized; excludes data loading and transfers",
+  "verified_val_accuracy": 0.9660326086956522,
+  "verified_val_macro_f1": 0.9661944986525731,
+  "results": [
+    {
+      "batch_size": 1,
+      "warmup_iterations": 30,
+      "measured_iterations": 100,
+      "mean_batch_latency_ms": 5.847657999256626,
+      "median_batch_latency_ms": 5.768899922259152,
+      "p95_batch_latency_ms": 8.008759975200519,
+      "mean_ms_per_image": 5.847657999256626,
+      "images_per_second": 171.00863287954311
+    },
+    {
+      "batch_size": 16,
+      "warmup_iterations": 30,
+      "measured_iterations": 100,
+      "mean_batch_latency_ms": 35.569166000932455,
+      "median_batch_latency_ms": 35.083799972198904,
+      "p95_batch_latency_ms": 38.38194503332488,
+      "mean_ms_per_image": 2.2230728750582784,
+      "images_per_second": 449.82780871445107
+    }
+  ],
+  "test_evaluated": false
+}

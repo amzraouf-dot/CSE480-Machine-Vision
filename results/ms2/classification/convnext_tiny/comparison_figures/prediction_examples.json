@@ -1,0 +1,45 @@
+{
+  "seed": 42,
+  "dataset": "VAL",
+  "trial": 6,
+  "correct_validation_positions": [
+    61,
+    508,
+    625,
+    474,
+    313,
+    317,
+    62,
+    561
+  ],
+  "incorrect_validation_positions": [
+    686,
+    516,
+    403,
+    345,
+    105,
+    630,
+    464,
+    136
+  ],
+  "correct_original_indices": [
+    1987,
+    1071,
+    571,
+    596,
+    3435,
+    2478,
+    981,
+    872
+  ],
+  "incorrect_original_indices": [
+    23,
+    1339,
+    1305,
+    1888,
+    1992,
+    3179,
+    683,
+    3153
+  ]
+}

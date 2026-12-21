@@ -1,0 +1,6 @@
+milestone,configuration,time_ms_per_image,hardware,scope
+MS1,Swin-Tiny feature extraction,113.04447187499278,Intel Core i7-14650HX,Feature extraction only
+MS1,"Backbone KNN, K=5, cosine",0.3407082880456706,AMD Ryzen 7 5700U,KNN prediction only
+MS1,Estimated combined processing,113.38518016303846,Different CPUs,"Arithmetic sum, not measured end-to-end"
+MS2,ConvNeXt-Tiny batch 1,5.847657999256626,NVIDIA GeForce RTX 5060 Laptop GPU,GPU forward pass only; synchronized; excludes data loading and transfers
+MS2,ConvNeXt-Tiny batch 16,2.2230728750582784,NVIDIA GeForce RTX 5060 Laptop GPU,GPU forward pass only; synchronized; excludes data loading and transfers
