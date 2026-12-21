@@ -125,3 +125,15 @@ The selected ResNet-50 configuration will be provided to
 the team for comparison with Swin-Tiny and ConvNeXt-Tiny.
 Final TEST evaluation is deferred until model selection
 and hyperparameter tuning are completed.
+
+## 10. Independent saved-artifact verification
+
+All eight committed trials passed a separate validation-artifact audit.
+The selected trial has 697 correct and 39 incorrect predictions.
+The best Milestone 1 validation model had 678 correct and 58 incorrect.
+See `report/m2_student1_resnet50_verification.md` for the detailed analysis,
+`results/resnet50/verification/` for audited data, and
+`notebooks/student1_ms2_demo.ipynb` for the executed saved-results demonstration.
+Fresh checkpoint reproduction and GPU benchmark results are pending execution
+of `notebooks/student1_ms2_gpu_verification.ipynb` with the original Drive
+checkpoint. No TEST images were evaluated.

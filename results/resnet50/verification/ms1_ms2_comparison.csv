@@ -1,0 +1,4 @@
+configuration,val_accuracy,val_macro_f1,correct,inference_ms,timing_scope,incorrect
+MS1 backbone KNN K=5 cosine,0.9211956521739132,0.9209397160804192,678,0.3407082880456706,KNN prediction only; not feature extraction,58
+MS2 ResNet-50 baseline,0.9239130434782609,0.9240804842217332,680,3.13071201766058,T4 forward only; batch 16,56
+MS2 ResNet-50 selected,0.9470108695652174,0.9471967978582512,697,2.9590810176627445,T4 forward only; batch 16,39

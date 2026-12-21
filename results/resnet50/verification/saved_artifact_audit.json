@@ -1,0 +1,19 @@
+{
+  "trials_passed": 8,
+  "selected_trial": 5,
+  "selected_configuration": "trial5_very_low_lr",
+  "correct": 697,
+  "incorrect": 39,
+  "val_accuracy": 0.9470108695652174,
+  "val_macro_f1": 0.9471967978582512,
+  "ms1_gain_percentage_points": 2.5815217391304213,
+  "ms1_relative_error_reduction": 0.3275862068965506,
+  "split_sha256": {
+    "train": "d76e09cfaa5043fc418ffa199790d486f8ab3fa5cfd31c0fa6d0fc7aae647f99",
+    "val": "b8cece2fc4fdfa5d31b5cd72460f47f17af36894a59fe8c87d804a118fea6bea",
+    "test": "f745792ffd2896bb588345d6261ff62f0a7c7ac2721533ba61d691e59d5a162a"
+  },
+  "checkpoint_reloaded": false,
+  "test_evaluated": false,
+  "scope": "Saved VAL arrays, summaries, epoch histories and split index hashes only"
+}
