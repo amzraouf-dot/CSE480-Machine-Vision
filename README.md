@@ -1,5 +1,7 @@
 # CSE480 Machine Vision – Milestone 1
 
+**Milestone 2:** see [README_MS2.md](README_MS2.md) for the final deep-learning results, demonstration and evaluation protocol.
+
 Ain Shams University, Faculty of Engineering, Mechatronics Department, Fall 2026.
 
 Oxford-IIIT Pet Breed Classification — 37 classes.
@@ -248,3 +250,4 @@ The final report documents the experimental methodology, architecture, results, 
 Repository: https://github.com/amzraouf-dot/CSE480-Machine-Vision
 
 Milestone submission: https://github.com/amzraouf-dot/CSE480-Machine-Vision/tree/m1-final
+

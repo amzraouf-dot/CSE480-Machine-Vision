@@ -1,0 +1,24 @@
+{
+  "audit": "PASS (saved result integrity; no new inference)",
+  "split_sizes": {
+    "train": 2944,
+    "val": 736,
+    "test": 3669
+  },
+  "initial_classifier_trials": 24,
+  "random_search_trials": 30,
+  "selected_trial": 15,
+  "val_accuracy_pct": 96.73913043478261,
+  "test_accuracy_pct": 93.86753883892068,
+  "test_macro_f1_pct": 93.71455504412678,
+  "test_correct": 3444,
+  "test_images": 3669,
+  "checkpoint": "SHA-256 matched supplied checkpoint",
+  "unet_test_miou_pct": 81.25291576439679,
+  "mask_test_ap_pct": 75.50413012504578,
+  "unet_shared_pet_iou_pct": 93.16198846022728,
+  "mask_shared_pet_iou_pct": 96.09091007340447,
+  "unet_ms": 8.233916666649748,
+  "mask_ms": 31.561157332810883,
+  "same_gpu_speed_ratio": 3.83306737371349
+}
