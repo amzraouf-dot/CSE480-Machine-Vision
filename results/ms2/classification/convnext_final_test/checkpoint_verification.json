@@ -1,0 +1,25 @@
+{
+  "checkpoint_sha256": "c286571a7e21c2348b8afa1d43daf56db276d94ef20ecdc29aca9e35fe5ccffb",
+  "checkpoint_bytes": 111449171,
+  "selected_trial": 15,
+  "environment": {
+    "gpu": "Tesla T4",
+    "torch": "2.14.1+cu130",
+    "torchvision": "0.29.1+cu130",
+    "cuda": "13.0",
+    "cudnn": 92400,
+    "python": "3.13.18",
+    "precision": "FP32",
+    "tf32": false,
+    "batch_size": 16
+  },
+  "validation_images": 736,
+  "label_match": true,
+  "prediction_matches": 736,
+  "confusion_matrix_match": true,
+  "val_accuracy": 0.967391304347826,
+  "val_macro_f1": 0.9677313017836052,
+  "val_loss": 0.25005506853694504,
+  "test_evaluated": false,
+  "passed": true
+}

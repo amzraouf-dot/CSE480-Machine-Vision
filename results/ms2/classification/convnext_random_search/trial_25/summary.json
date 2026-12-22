@@ -1,0 +1,70 @@
+{
+  "trial": 25,
+  "initial_lr": 4.472772183e-05,
+  "weight_decay": 0.0004154089744,
+  "batch_size": 32,
+  "dropout": 0.0,
+  "label_smoothing": 0.1,
+  "augmentation_strength": 1.5,
+  "status": "completed",
+  "model": "convnext_tiny",
+  "selection_dataset": "VAL",
+  "val_accuracy": 0.9619565217391305,
+  "val_macro_f1": 0.9623239370141519,
+  "correct_predictions": 708,
+  "best_epoch": 6,
+  "epochs_completed": 11,
+  "training_seconds": 604.556322000004,
+  "inference_ms_per_image": 1.8722478260651374,
+  "inference_batch_size": 16,
+  "parameters": 27848581,
+  "trainable_parameters": 27848581,
+  "model_size_mib": 106.28621196746826,
+  "checkpoint_sha256": "2063fb5464e5d6fee449728e40029a9416d14ddc23f468ad68dd9d326ff90550",
+  "checkpoint": "best_weights.pt",
+  "environment": {
+    "config": {
+      "trial": 25,
+      "initial_lr": 4.472772183e-05,
+      "weight_decay": 0.0004154089744,
+      "batch_size": 32,
+      "dropout": 0.0,
+      "label_smoothing": 0.1,
+      "augmentation_strength": 1.5
+    },
+    "fixed": {
+      "model": "convnext_tiny",
+      "weights": "ImageNet-1K V1",
+      "seed": 42,
+      "optimizer": "AdamW",
+      "max_epochs": 20,
+      "patience": 5,
+      "scheduler": "CosineAnnealingLR",
+      "scheduler_t_max": 20,
+      "scheduler_eta_min": 1e-06,
+      "precision": "FP32",
+      "image_size": 224,
+      "horizontal_flip_probability": 0.5,
+      "checkpoint_tie": "earliest epoch at highest VAL accuracy"
+    },
+    "split_sha256": {
+      "train": "d76e09cfaa5043fc418ffa199790d486f8ab3fa5cfd31c0fa6d0fc7aae647f99",
+      "val": "b8cece2fc4fdfa5d31b5cd72460f47f17af36894a59fe8c87d804a118fea6bea",
+      "test": "f745792ffd2896bb588345d6261ff62f0a7c7ac2721533ba61d691e59d5a162a"
+    },
+    "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+    "torch": "2.14.1+cu126",
+    "torchvision": "0.29.1+cu126",
+    "cuda": "12.6",
+    "cudnn": 91002,
+    "code_sha256": {
+      "train_convnext_random_trial.py": "da79c0a8d7b8a152c3e5f5a64d8548a22a7ec093a5e2bc7d13494ff60b30c3ef",
+      "convnext_search_plan.py": "21c5f647bec48e14db184f198c925d34d518207e4b54d7576f215ca2d28249a2",
+      "ms2_shared.py": "6ec40bdf06af739243d9a0c6dec0f75a82461c90bb79901d0debd8358e8f6c6d",
+      "train_ms2_classifier_trials.py": "99b68a3386872956a5c90ce4d6b0ab4a8942524da2751a5c151ba5b6d27cf5a7"
+    }
+  },
+  "test_evaluated": false,
+  "inference_scope": "synchronized GPU VAL forward pass; warmup; excludes transfers and loading",
+  "training_scope": "sum of epoch training, validation and best-weight copy; excludes checkpoint writes, setup and final evaluation"
+}
